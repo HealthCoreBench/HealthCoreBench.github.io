@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Word World</title>
+    <title>Word World - Modeling the world. Understanding the rules</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -40,85 +40,9 @@
                 <div class="home-logo">
                     <span class="home-logo-text">WORD<span class="mouth-container"><svg class="mouth" viewBox="0 0 40 24" width="40" height="24"><path class="mouth-upper" d="M5,12 Q20,12 35,12" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round"/><path class="mouth-lower" d="M5,12 Q20,12 35,12" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round"/></svg></span>WORLD</span>
                 </div>
-                <h1 class="hero-title">An AI research and product lab</h1>
-                <p class="hero-subtitle">
-                    We work to make artificial intelligence more broadly understood,
-                    more adaptable, and more capable — building systems that push
-                    technical frontiers while creating real value for people.
-                </p>
-            </div>
-        </section>
-
-        <!-- Team Credentials -->
-        <section class="credentials">
-            <div class="container">
-                <p class="credentials-text">
-                    Our team has contributed to some of the most widely-used AI systems
-                    and tools in the world, including
-                    <span class="highlight">ChatGPT</span>,
-                    <span class="highlight">Character.ai</span>,
-                    <span class="highlight">Mistral</span>,
-                    <span class="highlight">PyTorch</span>,
-                    <span class="highlight">OpenAI Gym</span>,
-                    <span class="highlight">Fairseq</span>, and
-                    <span class="highlight">Segment Anything</span>.
-                </p>
-            </div>
-        </section>
-
-        <!-- Pillar 1 -->
-        <section class="pillar">
-            <div class="container">
-                <div class="pillar-content">
-                    <h2 class="pillar-title">Science is better when shared</h2>
+                <div class="mission-statement">
                     <p class="pillar-text">
-                        We believe research advances faster through openness. Our work
-                        spans publications, open-source code, and collaborative projects
-                        that make AI knowledge accessible to the broader community.
-                    </p>
-                    <a href="/blog/" class="pillar-link">Read our research →</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Pillar 2 -->
-        <section class="pillar">
-            <div class="container">
-                <div class="pillar-content">
-                    <h2 class="pillar-title">AI that works for everyone</h2>
-                    <p class="pillar-text">
-                        We focus on human-AI collaboration and building adaptable systems.
-                        Our goal is AI that can be customized and applied across diverse
-                        fields, serving a wide range of people and use cases.
-                    </p>
-                    <a href="/tinker/" class="pillar-link">Explore our tools →</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Pillar 3 -->
-        <section class="pillar">
-            <div class="container">
-                <div class="pillar-content">
-                    <h2 class="pillar-title">Solid foundations matter</h2>
-                    <p class="pillar-text">
-                        Model intelligence, infrastructure quality, and multimodal
-                        capabilities form the bedrock of useful AI. We invest deeply
-                        in getting the fundamentals right.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Learning by Doing -->
-        <section class="pillar pillar--emphasis">
-            <div class="container">
-                <div class="pillar-content">
-                    <h2 class="pillar-title">Learning by doing</h2>
-                    <p class="pillar-text">
-                        We combine research with product development, taking an empirical
-                        approach to AI safety and capability. Building real systems teaches
-                        us things that theory alone cannot.
+                        Our research teams are dedicated to building <a href="https://en.wikipedia.org/wiki/World_model_(artificial_intelligence)" class="inline-link"><strong>world models</strong></a> that capture the fundamental structure of the <strong>physical world</strong>, from the laws of physics governing motion and interaction to the complex dynamics of real environments. We believe that truly intelligent systems must develop rich internal representations of how the world works, learning not just statistical patterns but the causal mechanisms and <em>physical laws</em> that underlie observable phenomena. By grounding AI in the principles that govern our universe, we aim to create models that can reason about unseen situations, predict future states with physical plausibility, and ultimately enable machines to perceive, plan, and act in ways that respect the deep regularities of nature. This is the path toward AI that does not merely correlate but genuinely <em>understands</em>.
                     </p>
                 </div>
             </div>
@@ -127,15 +51,23 @@
         <!-- Join Us / CTA -->
         <section class="cta" id="join-us">
             <div class="container">
-                <h2 class="cta-title">Come build with us</h2>
-                <p class="cta-text">
-                    We're assembling a team of researchers and engineers who want to
-                    push technical boundaries while delivering real value to as many
-                    people as possible.
-                </p>
-                <div class="cta-links">
-                    <a href="https://job-boards.greenhouse.io/thinkingmachines" class="cta-button">View open roles</a>
-                    <a href="https://x.com/thinkymachines" class="cta-social">Follow us on X →</a>
+                <div class="pillar-content">
+                    <h2 class="cta-title">Come build with us</h2>
+                    <p class="cta-text">
+                        We're assembling a team of researchers and engineers who want to
+                        push technical boundaries while delivering real value to as many
+                        people as possible.
+                    </p>
+                    <div class="cta-links">
+                        <div class="tooltip-wrapper">
+                            <a href="#" class="cta-button" id="open-roles-btn">Contact Us</a>
+                            <div class="tooltip" id="email-tooltip">
+                                <span class="tooltip-email" data-email="rongshengwang@link.cuhk.edu.cn">rongshengwang@link.cuhk.edu.cn <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                                <span class="tooltip-email" data-email="minghaowu@link.cuhk.edu.cn">minghaowu@link.cuhk.edu.cn <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                            </div>
+                        </div>
+                        <a href="#" class="cta-social">Follow us on X →</a>
+                    </div>
                 </div>
             </div>
         </section>

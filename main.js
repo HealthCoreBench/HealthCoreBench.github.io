@@ -66,6 +66,7 @@ window.addEventListener('scroll', () => {
 
 // Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    if (anchor.id === 'open-roles-btn') return;
     anchor.addEventListener('click', (e) => {
         e.preventDefault();
         const target = document.querySelector(anchor.getAttribute('href'));
@@ -74,6 +75,40 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+// Email tooltip click toggle
+const openRolesBtn = document.getElementById('open-roles-btn');
+const emailTooltip = document.getElementById('email-tooltip');
+
+if (openRolesBtn && emailTooltip) {
+    openRolesBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        emailTooltip.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.tooltip-wrapper')) {
+            emailTooltip.classList.remove('active');
+        }
+    });
+
+    document.querySelectorAll('.tooltip-email').forEach(el => {
+        el.addEventListener('click', () => {
+            const email = el.dataset.email;
+            navigator.clipboard.writeText(email).then(() => {
+                el.classList.add('copied');
+                const icon = el.querySelector('.copy-icon');
+                const originalHTML = icon.outerHTML;
+                icon.outerHTML = '<svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+                setTimeout(() => {
+                    const newIcon = el.querySelector('.copy-icon');
+                    newIcon.outerHTML = originalHTML;
+                    el.classList.remove('copied');
+                }, 1500);
+            });
+        });
+    });
+}
 
 // Checkerboard hover highlight effect
 const checkerCanvas = document.createElement('canvas');
