@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HealthCoreBench 中文介绍：为什么医疗 AI 需要紧凑、可信的核心评测基准。">
+    <title>HealthCoreBench 简介 — HealthCoreBench</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="apple-touch-icon" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../style.css?v=20260723p">
+</head>
+<body class="blog-article-page">
+    <header class="header">
+        <nav class="nav">
+            <a href="/" class="nav-logo"><img src="/assets/logo.png" alt="">HealthCoreBench</a>
+            <div class="nav-links">
+                <a href="/benchmarks/">Benchmarks</a>
+                <a href="/leaderboard/">Leaderboard</a>
+                <a href="/blogs/" aria-current="page">Blogs</a>
+                <a href="/docs/">Docs</a>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true"><img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true"></button>
+            </div>
+            <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+        </nav>
+    </header>
+    <div class="mobile-menu">
+        <a href="/benchmarks/">Benchmarks</a><a href="/leaderboard/">Leaderboard</a><a href="/blogs/" aria-current="page">Blogs</a><a href="/docs/">Docs</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true"><img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true"></button>
+    </div>
+    <main>
+        <header class="article-hero">
+            <div class="container article-shell">
+                <a class="article-back" href="/blogs/">← 返回博客</a>
+                <p class="catalog-eyebrow">HealthCoreBench</p>
+                <h1>HealthCoreBench 简介</h1>
+                <p class="article-deck">从基准饱和与虚假难度，走向紧凑、可信的医疗智能评测</p>
+                <p class="article-meta"><span>Rongsheng Wang</span><span aria-hidden="true">·</span><time datetime="2026-07-23">2026 年 7 月 23 日</time><span aria-hidden="true">·</span><a class="article-language-link" href="/blogs/introduction-healthcorebench/" lang="en">Read in English</a></p>
+            </div>
+        </header>
+        <div class="container article-layout">
+            <aside class="article-toc" aria-label="Table of contents">
+                <span>本文目录</span>
+                <nav>
+                    <a href="#a-benchmark-is-not-a-leaderboard-it-is-a-measurement-instrument">基准是一件测量仪器</a>
+                    <a href="#the-problem-is-not-only-that-there-are-too-many-questions">基准碎片化</a>
+                    <a href="#rather-than-building-another-question-bank-we-can-understand-the-ones-we-already-have">为什么需要 HealthCoreBench</a>
+                    <a href="#step-1-standardize-how-the-exam-is-administered">1. 统一评测</a>
+                    <a href="#step-2-locate-difficulty-with-progressively-stronger-model-panels">2. 定位难度</a>
+                    <a href="#step-3-separate-the-model-was-wrong-from-the-question-was-wrong">3. 审计失败样本</a>
+                    <a href="#step-4-a-multimodal-question-must-show-that-the-modality-matters">4. 检验模态依赖</a>
+                    <a href="#step-5-physicians-verify-what-is-genuinely-hard">5. 医生审核</a>
+                    <a href="#the-final-step-compact-does-not-mean-taking-a-small-random-sample">验证紧凑性</a>
+                    <a href="#how-does-healthcorebench-relate-to-healthbench">与 HealthBench 的关系</a>
+                    <a href="#the-question-should-not-only-be-who-scored-higher">超越分数</a>
+                    <a href="#project-links">项目链接</a>
+                </nav>
+            </aside>
+            <article class="article-content"><h1
+id="当满分不再意味着进步为什么我们需要-healthcorebench">当满分不再意味着进步：为什么我们需要
+HealthCoreBench</h1>
+<blockquote>
+<p>从基准饱和与虚假难度，走向紧凑、可信的医疗智能评测</p>
+</blockquote>
+<p>一场考试可能通过两种方式失去意义。</p>
+<p>第一种是所有人都接近满分。结果看起来依然亮眼，却已无法分辨谁真正更有能力。第二种是剩下的“难题”其实并不难。它们可能含义模糊、标签错误、条件不充分，或评分规则只接受一种僵化表述。答错这类题，并不能说明真实能力不足。</p>
+<p>医疗 AI 评测正同时逼近这两个极端。</p>
+<p>过去几年，MedQA、MedMCQA、PubMedQA、MMLU 医学子集、VQA-RAD、SLAKE 和
+PathVQA
+等基准，为医疗语言模型与视觉语言模型提供了共同的比较基础。它们让“模型是否具备医学知识”“能否解答医学考试题”“能否理解医学图像”等问题变得可以量化。</p>
+<p>然而，随着模型能力提升，一部分传统评测日益饱和。与此同时，研究社区不断推出新数据集，医疗评测已经从少量选择题扩展至开放式问答、临床推理、安全、长上下文理解、电子健康记录、医学图像、视频、生理波形和三维扫描。</p>
+<p>于是出现了一个悖论：医疗基准比以往任何时候都多，但回答最基本的问题却越来越难：</p>
+<p><strong>一个模型究竟取得了什么进步？</strong></p>
+<h2
+id="a-benchmark-is-not-a-leaderboard-it-is-a-measurement-instrument">基准不是排行榜，而是一件测量仪器</h2>
+<p>我们常把基准理解为一组问题和一个分数。但从本质上说，基准是一件测量仪器。任何有用的仪器都至少应满足三个条件。</p>
+<p>首先，它必须测量我们真正关心的能力。如果一道医学影像题不看图也能回答，它测到的可能是疾病先验，而不是视觉理解。</p>
+<p>其次，它必须具备区分度。如果所有强模型都能稳定答对某道题，这道题对比较前沿系统几乎没有信息价值。</p>
+<p>第三，测量结果必须可信。如果参考答案有误、多个答案在医学上都成立，或评测器拒绝语义等价的表述，最终分数就会把评测缺陷伪装成模型缺陷。</p>
+<p>这三个条件分别对应效度、区分度和可靠性。任何一项失效，排行榜上的微小差异都可能失去解释意义。</p>
+<p>近期研究已经发出充分警示。MMLU-Redux 对原始 MMLU
+进行人工复核后发现，错误标签、缺失正确选项和歧义问题会实质性影响模型得分与比较
+[1]。在医学多模态评测中，问题更加复杂。模型可能只依赖提示中的语言线索或数据集的疾病分布，就表现得像是解决了图像问题。MIRAGE
+等工作表明，许多视觉问答基准容易制造“理解了图像”的假象，这在医学领域尤其值得警惕
+[2]。</p>
+<p>核心结论很简单：</p>
+<p><strong>低正确率并不自动意味着这是一道高质量难题。</strong></p>
+<p>如果所有模型都答错一道题，它可能位于医疗智能的前沿，也可能只是题目本身坏了。</p>
+<h2
+id="the-problem-is-not-only-that-there-are-too-many-questions">问题不只是题目太多</h2>
+<p>医疗基准的快速增长还带来了另一个问题：碎片化。</p>
+<p>不同研究采用不同的数据集、提示模板、答案提取规则和指标。有些任务使用准确率或精确匹配，有些依赖
+BLEU、ROUGE 或
+F1。开放式任务可能需要详细评分量表或模型裁判。多模态评测又引入了图像加载、视频采样、波形处理和三维数据预处理等差异。即使两项研究都声称评估“医疗能力”，它们覆盖的任务、语言、专科和模态也可能完全不同。</p>
+<p>最直接的应对方式，是把更多基准纳入统一评测框架。MedEvalKit 和
+Medmarks 等项目推动了医疗模型评测的开放性、覆盖度和可复现性
+[3,4]。这是必不可少的基础设施，但仍有一个问题尚未解决：候选池越大，完整运行所有任务所需的推理时间、token
+和 API 成本就越高。规模更大，本身并不保证结论更可靠。</p>
+<p>我们不应被迫在全面与高效之间二选一。真正应该问的是：</p>
+<blockquote>
+<p>能否从更广泛的医疗评测版图中找出一个核心集合，使它小到可以常规运行，广到足以代表多种能力，可靠到可以支撑科学结论，并且能够忠实复现大规模评测的结果？</p>
+</blockquote>
+<p>这正是 <strong>HealthCoreBench</strong> 的起点。</p>
+<h2
+id="rather-than-building-another-question-bank-we-can-understand-the-ones-we-already-have">与其再造一个题库，不如先理解已有题目</h2>
+<p>HealthCoreBench
+从一个简单观察出发：医疗评测并不缺原材料，真正稀缺的是一套系统流程，用来组织这些材料、定位难度并验证医学质量。</p>
+<p>可以把现有医学问题想象成一片山脉。海拔代表难度，主山脊代表医学上有效、条件充分且能依据所给证据作答的问题。山脚是强模型已经能够稳定解决的饱和题目；偏离主山脊的悬崖，则由那些看似困难、实则含糊、错误或缺乏充分证据的问题构成。</p>
+<p>传统难题子集可能只是寻找模型尚未到达的地方。HealthCoreBench
+更关心的是：</p>
+<p><strong>当模型失败时，它面对的是一座值得攀登的高峰，还是掉进了不可靠评测制造的悬崖？</strong></p>
+<p>因此，我们不会从头再出一套医学试卷。HealthCoreBench
+沿两个互补方向建设。</p>
+<p>第一是统一医疗评测基础设施。当前项目组织并支持 71 个语言任务和 36
+个多模态任务，覆盖医学知识、临床推理、多模态理解和安全，并横跨不同专科、语言、任务形式与输入模态。研究者既可以在一致的数据结构和执行协议下运行评测，也可以单独下载任务使用。</p>
+<p>第二是在这个广泛候选池上进行<strong>样本级筛选</strong>。我们不会简单保留或丢弃整个基准。同一数据集可以同时包含饱和题、真正的难题和缺陷题。基准级选择会把这些差异压缩成一个平均分，样本级检查则能保留每个来源中最有信息量的内容。</p>
+<h2
+id="step-1-standardize-how-the-exam-is-administered">第一步：统一考试如何进行</h2>
+<p>比较题目之前，必须先统一评测协议。</p>
+<p>HealthCoreBench
+将不同来源的数据转换为一致的样本结构，同时尽可能保留原任务的含义。选择题继续使用基于选项的准确率；结构化任务保留相关输出字段；开放式任务使用各自的量表或评分协议；多模态任务则保留原始图像、视频、波形或三维输入，以及解释它们所需的预处理流程。</p>
+<p>这看似是工程细节，却直接决定分数是否可比。提示模板、答案提取、是否使用工具或检索，甚至图像有没有正确加载，都会改变模型表现。统一评测不是把所有任务强行改成同一种格式，而是在不改变任务测量目标的前提下，让执行过程可追踪、可复现、可审计。</p>
+<p>因此，我们同时记录运行级和样本级信息，包括模型与推理配置、原始回复、解析答案、样本分数、输入与输出
+token、延迟、错误类型和评分轨迹。排行榜不应只是一份 CSV
+里的汇总分数。每个公布的数字都应能够追溯到每道题如何呈现、回答、解析和评分。</p>
+<h2
+id="step-2-locate-difficulty-with-progressively-stronger-model-panels">第二步：用逐级增强的模型组定位难度</h2>
+<p>难度不是脱离被测模型而独立存在的永恒属性。对小模型有挑战的问题，对更强模型可能只是常规题；今天难倒前沿系统的问题，一年后也可能成为标准能力。</p>
+<p>因此，HealthCoreBench
+不依据单个模型的成败判定难度，而是使用能力逐级增强、架构多样的模型组。我们观察一个样本最早在哪个能力层级能被稳定解决，并据此构建
+Easy、Medium 和 Hard 等明确分层。</p>
+<p>这一设计有两个目的。</p>
+<p>首先，它能降低对单一模型特殊性的依赖。模型可能因语言覆盖、视觉编码器、回复格式或其他自身特性而失败。来自异构模型的共同信号更加稳健。</p>
+<p>其次，难度分层不仅服务于前沿模型比较。Easy
+样本可以区分轻量与医疗专用模型，Medium
+样本可以揭示成熟系统之间的差异，Hard
+样本则衡量当前能力前沿。有用的基准不应只给出一个总分，还应展示模型处于怎样的能力梯度上。</p>
+<h2
+id="step-3-separate-the-model-was-wrong-from-the-question-was-wrong">第三步：区分“模型错了”和“题目错了”</h2>
+<p>这是 HealthCoreBench 最重要的一步。</p>
+<p>如果把前沿模型答错的所有问题直接收进 Hard
+集，其中很可能混入错误参考答案、歧义提示、过时指南、信息缺失和不稳定的评测器。模型越强，这种风险反而可能越大：当简单且有效的问题被筛掉后，评测缺陷会越来越集中在剩余样本中。</p>
+<p>因此，前沿模型失败只会让一个样本成为质量审查的候选，并不会自动让它成为
+Hard 样本。</p>
+<p>HealthCoreBench
+首先使用多个前沿审计模型进行高召回自动筛查。为减少原参考答案造成的锚定，审计模型最初必须在看不到参考答案的情况下独立解题。之后，它才会收到参考答案、评分协议和筛选模型的回复，并判断这些失败究竟来自真实难度还是潜在缺陷。</p>
+<p>审计覆盖四类主要问题：</p>
+<ul>
+<li>问题是否存在歧义、条件不足、依赖未说明的地区或临床背景，或基于过时医学知识。</li>
+<li>参考答案是否错误，是否有多个医学上合理的答案，或所有选项都不正确。</li>
+<li>评测器是否拒绝有效同义表达、奖励无依据内容，或对等价回答给出不一致分数。</li>
+<li>多模态输入是否缺失、损坏、与问题不匹配，或不足以支持预期结论。</li>
+</ul>
+<p>自动审计的目的不是让模型自主删除或改写样本，而是把候选样本标记为通过、复核或修复，并为之后的医学专家评估提供具体证据。</p>
+<h2
+id="step-4-a-multimodal-question-must-show-that-the-modality-matters">第四步：多模态问题必须证明模态确实重要</h2>
+<p>医学视觉问答中存在一种隐蔽捷径：模型可能仅凭问题措辞、常见疾病的流行率或其他数据集偏差猜中答案，完全没有使用图像。此时，高准确率并不能证明视觉理解能力。</p>
+<p>因此，HealthCoreBench 会在适用时对多模态样本进行三项额外检查：</p>
+<ol type="1">
+<li><strong>纯文本测试。</strong>
+移除图像或其他多模态输入，观察模型表现是否仍然很高。</li>
+<li><strong>文本扰动测试。</strong>
+替换问题中的关键解剖结构、疾病或临床实体，检查预测是否随语义变化而改变。</li>
+<li><strong>视觉扰动测试。</strong>
+在医学上合理时，替换、遮挡或裁剪视觉证据，检验模型是否真正依赖与问题相关的区域。</li>
+</ol>
+<p>这些测试并不要求每一道医学题都只能凭图像作答。主要评估医学知识的问题仍然可能有价值，但不应被解释为严格的视觉推理测试。HEAL-MedVQA
+等工作同样表明，文本和视觉扰动可以揭示模型对捷径与非因果信号的依赖
+[5]。</p>
+<h2
+id="step-5-physicians-verify-what-is-genuinely-hard">第五步：由医生确认什么才是真正的
+Hard</h2>
+<p>自动化模型可以帮助扩大审查规模，却不能成为医学有效性的最终权威。</p>
+<p>HealthCoreBench
+会把前沿模型仍无法解决、自动审计提出疑虑或需要修复的样本交给医生独立审核。医生判断问题在医学上是否成立、证据是否充分、参考答案是否站得住脚、评分协议是否接受等价回答，以及模型失败是否反映了真实的医疗能力边界。</p>
+<p>只有同时具备难度和可靠性的样本，才能进入最终 Hard
+层。可纠正的缺陷经医生批准后修复，再重新经过逐级筛选流程；无法修复的样本则被排除。</p>
+<p>这一过程遵循一条简单而重要的原则：</p>
+<blockquote>
+<p><strong>真正的难题，是在确认题目正确、证据充分、评测可靠之后，模型仍然无法解决的问题。</strong></p>
+</blockquote>
+<h2
+id="the-final-step-compact-does-not-mean-taking-a-small-random-sample">最后一步：紧凑不等于随机抽一小部分</h2>
+<p>紧凑基准的目标不是不惜代价减少题目数量，而是在切实可行的评测预算内，保留尽可能多的测量信息。</p>
+<p>随机抽样当然可以降低成本，但往往会过度代表大型数据源和常见任务形式，也可能遗漏较少见的语言、专科与模态。HealthCoreBench
+综合考虑难度、模型区分度、医学有效性，以及专科、任务、语言和模态覆盖，避免最终基准被少数大型选择题数据集主导。</p>
+<p>这意味着 HealthCoreBench 不仅要评估模型，还必须评估 HealthCoreBench
+自身。</p>
+<p>紧凑评测只有证明以下四点才算成功：</p>
+<ul>
+<li>能够复现更大候选池得出的模型排名。</li>
+<li>比相同规模的随机子集更稳定。</li>
+<li>能减少所需样本数、token、推理时间和资金成本。</li>
+<li>能在 Easy、Medium 和 Hard 层之间形成清晰、可解释的能力梯度。</li>
+</ul>
+<p>因此，我们使用 Spearman 相关、Kendall
+相关和成对排名一致率衡量排名保真度，并通过重复随机采样和 bootstrap
+置信区间评估稳定性。“紧凑”不只是对文件大小的形容，而是一项必须通过实证验证的统计承诺。</p>
+<p>tinyBenchmarks
+已表明，经过精心设计的小型子集能以远少于完整基准的样本估计模型表现
+[6]。HealthCoreBench
+将这一问题扩展到更广泛的医疗场景：当任务横跨医学知识、临床推理、安全和多模态理解时，我们能否同时保留排名保真度、覆盖度和医学有效性？</p>
+<h2 id="how-does-healthcorebench-relate-to-healthbench">HealthCoreBench
+与 HealthBench 有何关系？</h2>
+<p>HealthBench 通过 48,562 条医生编写的评分标准，评估模型在 5,000
+段真实、多轮医疗对话中的行为，考察准确性、沟通、安全和指令遵循等质量
+[7]。它代表了从考试式问题走向真实开放式医疗交互的重要转变。</p>
+<p>HealthCoreBench 解决的是另一个问题。</p>
+<p>HealthBench
+在开放式医疗交互这一大类场景中进行深入评估。HealthCoreBench
+则面向高度碎片化的语言与多模态医疗基准生态，在异构任务间统一执行，并从更广泛的候选池中筛选出紧凑、分层、可追踪的核心集合。</p>
+<p>前者强调真实对话中的细粒度行为标准，后者强调跨任务能力测量和评测效率。两者互为补充，而不能彼此替代。</p>
+<h2
+id="the-question-should-not-only-be-who-scored-higher">问题不应只是“谁得分更高？”</h2>
+<p>模型排行榜把复杂能力压缩成一列数字。但对医疗 AI
+而言，还有更重要的问题：</p>
+<ul>
+<li>提升来自医学知识、临床推理，还是对数据集模式的适应？</li>
+<li>如果模型在文本任务上更强，它是否也真正理解医学图像？</li>
+<li>当模型失败时，它是触及了能力边界，还是遇到了基准缺陷？</li>
+<li>更高的总分是否在不同专科、语言和模态中都成立？</li>
+<li>要得到同样可靠的比较，究竟需要多少评测成本？</li>
+</ul>
+<p>HealthCoreBench
+希望推动医疗评测从不断增加问题，转向理解每道题究竟贡献了什么证据。</p>
+<p>它无意认证模型已经可以投入临床，静态分数也无法涵盖医疗的全部复杂性。纵向决策、分布变化、人机协作以及模型错误的临床后果，仍然超出任何静态基准所能完整覆盖的范围。</p>
+<p>HealthCoreBench
+更像是一件重新校准的测量仪器：量程应覆盖当前模型，刻度应区分有意义的能力，读数应可追踪，成本则应足够低，让研究者可以反复使用。</p>
+<p>医疗评测并不缺矿石，缺的是一张能够区分黄金、废石与危险断层的地图。我们不必总去寻找一片新大陆。有时，进步始于重返熟悉的山脉，找到那条真正通向医疗智能前沿的山脊。</p>
+<h2 id="project-links">项目链接</h2>
+<ul>
+<li>GitHub：<a
+href="https://github.com/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer">FreedomIntelligence/HealthCoreBench</a></li>
+<li>Hugging Face：<a
+href="https://huggingface.co/datasets/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer">FreedomIntelligence/HealthCoreBench</a></li>
+</ul></article>
+            <aside class="article-references" aria-label="References">
+                <span>参考文献</span>
+                <ol>
+                    <li>Gema et al. <em>Are We Done with MMLU?</em> NAACL 2025. <a href="https://aclanthology.org/2025.naacl-long.262/" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+                    <li>Asadi et al. <em>MIRAGE: The Illusion of Visual Understanding.</em> 2026. <a href="https://arxiv.org/abs/2603.21687" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+                    <li>Xu et al. <em>MedEvalKit: A Unified Medical Evaluation Framework.</em> <a href="https://github.com/alibaba-damo-academy/MedEvalKit" target="_blank" rel="noopener noreferrer">Project ↗</a></li>
+                    <li>Warner et al. <em>Medmarks: A Comprehensive Open-Source LLM Benchmark Suite for Medical Tasks.</em> 2026. <a href="https://arxiv.org/abs/2605.01417" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+                    <li>Nguyen et al. <em>A Benchmark for Grounded Medical Visual Question Answering.</em> IJCAI 2025. <a href="https://www.ijcai.org/proceedings/2025/0853.pdf" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+                    <li>Polo et al. <em>tinyBenchmarks: Evaluating LLMs with Fewer Examples.</em> ICML 2024. <a href="https://proceedings.mlr.press/v235/maia-polo24a.html" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+                    <li>OpenAI. <em>HealthBench: Evaluating Large Language Models Towards Improved Human Health.</em> 2025. <a href="https://arxiv.org/abs/2505.08775" target="_blank" rel="noopener noreferrer">Paper ↗</a> · <a href="https://openai.com/index/healthbench/" target="_blank" rel="noopener noreferrer">Project ↗</a></li>
+                </ol>
+            </aside>
+        </div>
+    </main>
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><img src="https://api.iconify.design/lucide/arrow-up.svg?color=%236b6b6b" alt="" aria-hidden="true"></button>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-copy"><img class="footer-logo" src="/assets/logo.png" alt="">&copy; 2026 HealthCoreBench</span>
+            <div class="footer-socials" aria-label="Social links">
+                <span class="wechat-popover"><button type="button" aria-label="Show WeChat QR code" aria-describedby="wechat-qr-blog-article"><img class="social-icon" src="/assets/wechat.png" alt=""></button><span class="wechat-qr" id="wechat-qr-blog-article" role="tooltip"><img src="/assets/wechat-qr-placeholder.svg" alt="Placeholder WeChat QR code"><span>Scan on WeChat</span></span></span>
+                <a href="https://github.com/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Evaluation Toolkit on GitHub" title="Evaluation Toolkit"><img class="social-icon" src="https://cdn.simpleicons.org/github" alt="" loading="lazy"></a>
+                <a href="https://huggingface.co/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Dataset on Hugging Face" title="Dataset"><img class="social-icon" src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" loading="lazy"></a>
+                <a href="https://x.com/RongshengWang" target="_blank" rel="noopener noreferrer" aria-label="Rongsheng Wang on X" title="Rongsheng Wang on X"><img class="social-icon" src="https://cdn.simpleicons.org/x" alt="" loading="lazy"></a>
+            </div>
+        </div>
+    </footer>
+    <script src="../../../main.js?v=20260723p"></script>
+</body>
+</html>

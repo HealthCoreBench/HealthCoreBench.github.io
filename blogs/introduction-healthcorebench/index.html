@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Why medical AI needs a compact, trustworthy benchmark that separates genuine difficulty from evaluation defects.">
+    <title>Introduction HealthCoreBench — HealthCoreBench</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="apple-touch-icon" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css?v=20260723p">
+</head>
+<body class="blog-article-page">
+    <header class="header">
+        <nav class="nav">
+            <a href="/" class="nav-logo"><img src="/assets/logo.png" alt="">HealthCoreBench</a>
+            <div class="nav-links">
+                <a href="/benchmarks/">Benchmarks</a>
+                <a href="/leaderboard/">Leaderboard</a>
+                <a href="/blogs/" aria-current="page">Blogs</a>
+                <a href="/docs/">Docs</a>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true"><img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true"></button>
+            </div>
+            <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+        </nav>
+    </header>
+    <div class="mobile-menu">
+        <a href="/benchmarks/">Benchmarks</a><a href="/leaderboard/">Leaderboard</a><a href="/blogs/" aria-current="page">Blogs</a><a href="/docs/">Docs</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true"><img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true"></button>
+    </div>
+    <main>
+        <header class="article-hero">
+            <div class="container article-shell">
+                <a class="article-back" href="/blogs/">← All blogs</a>
+                <p class="catalog-eyebrow">HealthCoreBench</p>
+                <h1>Introduction HealthCoreBench</h1>
+                <p class="article-deck">From benchmark saturation and spurious difficulty to compact, trustworthy evaluation of medical intelligence</p>
+                <p class="article-meta"><span>Rongsheng Wang</span><span aria-hidden="true">·</span><time datetime="2026-07-23">July 23, 2026</time><span aria-hidden="true">·</span><a class="article-language-link" href="/blogs/introduction-healthcorebench/zh/" lang="zh-CN">阅读中文版</a></p>
+            </div>
+        </header>
+        <div class="container article-layout">
+            <aside class="article-toc" aria-label="Table of contents">
+                <span>On this page</span>
+                <nav>
+                    <a href="#a-benchmark-is-not-a-leaderboard-it-is-a-measurement-instrument">A benchmark is an instrument</a>
+                    <a href="#the-problem-is-not-only-that-there-are-too-many-questions">Benchmark fragmentation</a>
+                    <a href="#rather-than-building-another-question-bank-we-can-understand-the-ones-we-already-have">Why HealthCoreBench</a>
+                    <a href="#step-1-standardize-how-the-exam-is-administered">1. Standardize evaluation</a>
+                    <a href="#step-2-locate-difficulty-with-progressively-stronger-model-panels">2. Locate difficulty</a>
+                    <a href="#step-3-separate-the-model-was-wrong-from-the-question-was-wrong">3. Audit failures</a>
+                    <a href="#step-4-a-multimodal-question-must-show-that-the-modality-matters">4. Test modality reliance</a>
+                    <a href="#step-5-physicians-verify-what-is-genuinely-hard">5. Physician verification</a>
+                    <a href="#the-final-step-compact-does-not-mean-taking-a-small-random-sample">Validate compactness</a>
+                    <a href="#how-does-healthcorebench-relate-to-healthbench">HealthCoreBench vs HealthBench</a>
+                    <a href="#the-question-should-not-only-be-who-scored-higher">Beyond the score</a>
+                    <a href="#project-links">Project links</a>
+                </nav>
+            </aside>
+            <article class="article-content">
+                <h1
+                id="when-a-perfect-score-no-longer-means-progress-why-we-need-healthcorebench">When
+                a Perfect Score No Longer Means Progress: Why We Need
+                HealthCoreBench</h1>
+                <blockquote>
+                <p>From benchmark saturation and spurious difficulty to
+                compact, trustworthy evaluation of medical
+                intelligence</p>
+                </blockquote>
+                <p>An exam can lose its meaning in two ways.</p>
+                <p>The first is when everyone approaches a perfect
+                score. The results may still look impressive, but they
+                can no longer tell us who is genuinely more capable. The
+                second is when the remaining “hard” questions are not
+                truly difficult at all. They may be ambiguous,
+                incorrectly labeled, underspecified, or graded by a rule
+                that accepts only one rigid wording. Failing such
+                questions tells us little about actual ability.</p>
+                <p>Medical AI evaluation is increasingly approaching
+                both extremes at once.</p>
+                <p>Over the past several years, benchmarks such as
+                MedQA, MedMCQA, PubMedQA, the medical subsets of MMLU,
+                VQA-RAD, SLAKE, and PathVQA have given medical language
+                models and vision-language models a common basis for
+                comparison. They made questions such as “Does the model
+                possess medical knowledge?”, “Can it solve medical
+                examination problems?”, and “Can it understand medical
+                images?” quantitatively measurable.</p>
+                <p>As model capabilities have advanced, however, parts
+                of these established evaluations have become
+                increasingly saturated. At the same time, the research
+                community has continued to introduce new datasets,
+                expanding medical evaluation from a small collection of
+                multiple-choice tests to open-ended question answering,
+                clinical reasoning, safety, long-context understanding,
+                electronic health records, medical images, videos,
+                physiological waveforms, and three-dimensional
+                scans.</p>
+                <p>The result is a paradox: we have more medical
+                benchmarks than ever, yet it is becoming harder to
+                answer the most basic question:</p>
+                <p><strong>What progress has a model actually
+                made?</strong></p>
+                <h2
+                id="a-benchmark-is-not-a-leaderboard-it-is-a-measurement-instrument">A
+                benchmark is not a leaderboard. It is a measurement
+                instrument.</h2>
+                <p>We often think of a benchmark as a set of questions
+                paired with a score. In essence, however, it is a
+                measurement instrument. Like any useful instrument, it
+                should satisfy at least three conditions.</p>
+                <p>First, it must measure the capability we actually
+                care about. If a medical imaging question can be
+                answered without looking at the image, it may be
+                measuring disease priors rather than visual
+                understanding.</p>
+                <p>Second, it must be discriminative. If every strong
+                model answers an item correctly and consistently, that
+                item offers little information for comparing frontier
+                systems.</p>
+                <p>Third, its measurements must be trustworthy. If the
+                reference answer is wrong, several answers are medically
+                defensible, or the evaluator rejects semantically
+                equivalent responses, the final score turns an
+                evaluation defect into an apparent model defect.</p>
+                <p>These conditions correspond to validity,
+                discrimination, and reliability. When any one of them
+                fails, even small differences on a leaderboard may lose
+                their interpretive value.</p>
+                <p>Recent studies have provided ample warning. After
+                manually re-examining the original MMLU, MMLU-Redux
+                showed that incorrect labels, missing correct options,
+                and ambiguous questions can materially affect model
+                scores and comparisons [1]. The problem becomes even
+                more complicated in medical multimodal evaluation. A
+                model may appear to solve an image-based question while
+                relying only on linguistic cues in the prompt or on the
+                disease distribution of the dataset. Work such as MIRAGE
+                suggests that many visual question-answering benchmarks
+                are vulnerable to this illusion of visual understanding,
+                a risk that deserves particular attention in medicine
+                [2].</p>
+                <p>The central lesson is simple:</p>
+                <p><strong>Low accuracy does not automatically imply a
+                high-quality, difficult question.</strong></p>
+                <p>If every model fails an item, the item may lie at the
+                frontier of medical intelligence. It may also simply be
+                broken.</p>
+                <h2
+                id="the-problem-is-not-only-that-there-are-too-many-questions">The
+                problem is not only that there are too many
+                questions</h2>
+                <p>The rapid growth of medical benchmarks has created
+                another problem: fragmentation.</p>
+                <p>Different studies use different datasets, prompt
+                templates, answer-extraction rules, and metrics. Some
+                tasks use accuracy or exact match. Others rely on BLEU,
+                ROUGE, or F1. Open-ended tasks may require detailed
+                rubrics or model-based judges. Multimodal evaluation
+                introduces further variation in image loading, video
+                sampling, waveform processing, and preprocessing of
+                volumetric data. Even when two studies both claim to
+                evaluate “medical capability,” they may cover entirely
+                different tasks, languages, specialties, and
+                modalities.</p>
+                <p>The most direct response has been to place more
+                benchmarks within a unified evaluation framework.
+                Projects such as MedEvalKit and Medmarks have advanced
+                the openness, coverage, and reproducibility of medical
+                model evaluation [3,4]. This is essential
+                infrastructure, but it leaves another question
+                unresolved. As the candidate pool grows, running every
+                task in full requires substantial inference time,
+                tokens, and API expenditure. Greater scale alone does
+                not guarantee more reliable conclusions.</p>
+                <p>We should not have to choose between
+                comprehensiveness and efficiency. Instead, we should
+                ask:</p>
+                <blockquote>
+                <p>Can we identify a core set from the broader medical
+                evaluation landscape that is small enough to run
+                routinely, broad enough to represent diverse
+                capabilities, reliable enough to support scientific
+                conclusions, and faithful enough to reproduce the
+                findings of a much larger evaluation?</p>
+                </blockquote>
+                <p>This is the starting point of
+                <strong>HealthCoreBench</strong>.</p>
+                <h2
+                id="rather-than-building-another-question-bank-we-can-understand-the-ones-we-already-have">Rather
+                than building another question bank, we can understand
+                the ones we already have</h2>
+                <p>HealthCoreBench begins from a simple observation:
+                medical evaluation does not lack raw material. What is
+                scarce is a systematic process for organizing that
+                material, locating its difficulty, and validating its
+                medical quality.</p>
+                <p>Imagine the existing landscape of medical questions
+                as a mountain range. Elevation represents difficulty.
+                The main ridgeline represents questions that are
+                medically valid, sufficiently specified, and answerable
+                from the evidence provided. At the foothills are
+                saturated items that strong models already solve
+                consistently. Away from the main ridge are cliffs
+                composed of questions that appear difficult but are
+                actually ambiguous, erroneous, or unsupported by
+                adequate evidence.</p>
+                <p>A conventional hard subset may simply search for
+                places that models have not reached. HealthCoreBench
+                asks a more important question:</p>
+                <p><strong>When models fail, are they facing a summit
+                worth climbing, or have they fallen onto a cliff created
+                by unreliable evaluation?</strong></p>
+                <p>We therefore do not create another medical exam from
+                scratch. HealthCoreBench is developed in two
+                complementary directions.</p>
+                <p>The first is a unified medical evaluation
+                infrastructure. The current project organizes and
+                supports 71 language tasks and 36 multimodal tasks
+                spanning medical knowledge, clinical reasoning,
+                multimodal understanding, and safety, with coverage
+                across specialties, languages, task formats, and input
+                modalities. Researchers can run these evaluations under
+                consistent data structures and execution protocols, or
+                download individual tasks for independent use.</p>
+                <p>The second is <strong>sample-level curation</strong>
+                over this broad candidate pool. We do not simply retain
+                or discard entire benchmarks. A single dataset may
+                contain saturated questions, genuinely difficult
+                questions, and defective questions at the same time.
+                Benchmark-level selection compresses those differences
+                into one average score. Sample-level inspection makes it
+                possible to preserve the most informative material
+                within each source.</p>
+                <h2
+                id="step-1-standardize-how-the-exam-is-administered">Step
+                1: Standardize how the exam is administered</h2>
+                <p>Before comparing questions, we must first standardize
+                the evaluation protocol.</p>
+                <p>HealthCoreBench converts data from different sources
+                into a consistent sample structure while preserving the
+                meaning of each original task as closely as possible.
+                Multiple-choice tasks retain option-based accuracy.
+                Structured tasks preserve their relevant output fields.
+                Open-ended tasks use their corresponding rubrics or
+                scoring protocols. Multimodal tasks retain the original
+                images, videos, waveforms, or volumetric inputs together
+                with the preprocessing needed to interpret them.</p>
+                <p>This may sound like an engineering detail, but it
+                directly determines whether scores are comparable.
+                Prompt templates, answer extraction, access to tools or
+                retrieval, and even whether an image was loaded
+                correctly can all alter model performance. Unified
+                evaluation does not mean forcing every task into the
+                same format. It means making execution traceable,
+                reproducible, and auditable without changing what each
+                task is intended to measure.</p>
+                <p>For this reason, we record information at both the
+                run and sample levels, including the model and inference
+                configuration, raw response, parsed answer, sample
+                score, input and output tokens, latency, error type, and
+                scoring trace. A leaderboard should not be only a column
+                of aggregate scores in a CSV file. Every reported number
+                should be traceable to how each question was presented,
+                answered, parsed, and evaluated.</p>
+                <h2
+                id="step-2-locate-difficulty-with-progressively-stronger-model-panels">Step
+                2: Locate difficulty with progressively stronger model
+                panels</h2>
+                <p>Difficulty is not an immutable property that exists
+                independently of the models being evaluated. A question
+                that challenges a small model may be routine for a
+                stronger one. A question that defeats today’s frontier
+                systems may become standard capability a year from
+                now.</p>
+                <p>HealthCoreBench therefore does not assign difficulty
+                from a single model’s success or failure. Instead, it
+                uses progressively stronger and architecturally diverse
+                model panels. We observe the earliest capability tier at
+                which an item can be solved consistently and use that
+                evidence to construct explicit strata such as Easy,
+                Medium, and Hard.</p>
+                <p>This design serves two purposes.</p>
+                <p>First, it reduces dependence on the idiosyncrasies of
+                any one model. A model may fail because of its language
+                coverage, visual encoder, response format, or other
+                model-specific behavior. Signals shared across
+                heterogeneous models are more robust.</p>
+                <p>Second, difficulty stratification supports more than
+                frontier-model comparison. Easy items can discriminate
+                among lightweight and specialized medical models. Medium
+                items can reveal differences between mature systems.
+                Hard items can measure the current capability frontier.
+                A useful benchmark should provide more than one total
+                score. It should show where a model lies along a
+                meaningful capability gradient.</p>
+                <h2
+                id="step-3-separate-the-model-was-wrong-from-the-question-was-wrong">Step
+                3: Separate “the model was wrong” from “the question was
+                wrong”</h2>
+                <p>This is the most important step in
+                HealthCoreBench.</p>
+                <p>If we simply collect every question that frontier
+                models answer incorrectly, the resulting Hard set will
+                likely contain incorrect references, ambiguous prompts,
+                outdated guidelines, missing information, and unstable
+                evaluators. Paradoxically, the stronger the models
+                become, the greater this risk may be. Once easy and
+                valid questions have been removed, evaluation defects
+                can become increasingly concentrated in the remaining
+                pool.</p>
+                <p>A frontier-model failure therefore makes an item a
+                candidate for quality review. It does not automatically
+                make the item Hard.</p>
+                <p>HealthCoreBench first uses several frontier auditor
+                models for high-recall automated screening. To reduce
+                anchoring on the original reference, an auditor must
+                initially solve the question without seeing the
+                reference answer. Only afterward does it receive the
+                reference, scoring protocol, and responses from the
+                filtering models. It then evaluates whether the observed
+                failures reflect genuine difficulty or a potential
+                defect.</p>
+                <p>The audit covers four major classes of issues:</p>
+                <ul>
+                <li>Whether the question is ambiguous, underspecified,
+                dependent on an unstated regional or clinical context,
+                or based on outdated medical knowledge.</li>
+                <li>Whether the reference is incorrect, whether multiple
+                answers are medically defensible, or whether no
+                available option is correct.</li>
+                <li>Whether the evaluator rejects valid synonyms,
+                rewards unsupported content, or assigns inconsistent
+                scores to equivalent responses.</li>
+                <li>Whether a multimodal input is missing, corrupted,
+                mismatched with the question, or insufficient to support
+                the expected conclusion.</li>
+                </ul>
+                <p>The goal of automated auditing is not to allow models
+                to delete or rewrite samples autonomously. Instead, it
+                assigns candidate items to states such as pass, review,
+                or repair and provides concrete evidence for subsequent
+                medical expert assessment.</p>
+                <h2
+                id="step-4-a-multimodal-question-must-show-that-the-modality-matters">Step
+                4: A multimodal question must show that the modality
+                matters</h2>
+                <p>Medical visual question answering contains a
+                particularly subtle shortcut. A model may guess the
+                correct answer from the wording of the question, the
+                prevalence of common diseases, or other dataset biases
+                without using the image at all. In that case, high
+                accuracy is not evidence of visual understanding.</p>
+                <p>HealthCoreBench therefore applies three additional
+                checks to multimodal samples when appropriate:</p>
+                <ol type="1">
+                <li><strong>Text-only test.</strong> Remove the image or
+                other multimodal input and measure whether performance
+                remains high.</li>
+                <li><strong>Textual perturbation test.</strong> Replace
+                key anatomical structures, diseases, or clinical
+                entities in the question and test whether the prediction
+                responds to the semantic change.</li>
+                <li><strong>Visual perturbation test.</strong> When
+                medically appropriate, replace, mask, or crop visual
+                evidence and test whether the model truly depends on the
+                region relevant to the question.</li>
+                </ol>
+                <p>These tests do not require every medical question to
+                be answerable only from an image. A question that
+                primarily assesses medical knowledge may still be
+                useful. It simply should not be interpreted as a strict
+                test of visual reasoning. Work such as HEAL-MedVQA
+                similarly shows how textual and visual perturbations can
+                expose reliance on shortcuts and non-causal signals
+                [5].</p>
+                <h2
+                id="step-5-physicians-verify-what-is-genuinely-hard">Step
+                5: Physicians verify what is genuinely Hard</h2>
+                <p>Automated models can help scale the review process,
+                but they cannot serve as the final authority on medical
+                validity.</p>
+                <p>HealthCoreBench sends samples that remain unsolved by
+                frontier models, receive concerns during automated
+                auditing, or require repair to physicians for
+                independent review. The physicians determine whether the
+                question is medically sound, whether the evidence is
+                sufficient, whether the reference answer is defensible,
+                whether the scoring protocol accepts equivalent
+                responses, and whether model failure reflects a genuine
+                boundary in medical capability.</p>
+                <p>Only samples that are both difficult and reliable can
+                enter the final Hard tier. Correctable defects are
+                repaired after physician approval and sent through the
+                progressive filtering pipeline again. Irreparable items
+                are excluded.</p>
+                <p>This process follows a simple but important
+                principle:</p>
+                <blockquote>
+                <p><strong>A genuinely difficult question is one that
+                models still cannot solve after the question is shown to
+                be correct, the evidence sufficient, and the evaluation
+                reliable.</strong></p>
+                </blockquote>
+                <h2
+                id="the-final-step-compact-does-not-mean-taking-a-small-random-sample">The
+                final step: Compact does not mean taking a small random
+                sample</h2>
+                <p>The goal of a compact benchmark is not to minimize
+                the number of items at any cost. It is to preserve as
+                much measurement information as possible within a
+                practical evaluation budget.</p>
+                <p>Random sampling can certainly reduce cost, but it
+                tends to overrepresent large data sources and common
+                task formats. It may also omit less common languages,
+                specialties, and modalities. HealthCoreBench jointly
+                considers difficulty, model discrimination, medical
+                validity, and coverage across specialties, tasks,
+                languages, and modalities so that a handful of large
+                multiple-choice datasets do not dominate the final
+                benchmark.</p>
+                <p>This means that HealthCoreBench must not only
+                evaluate models. We must also evaluate HealthCoreBench
+                itself.</p>
+                <p>A compact evaluation succeeds only if it can
+                demonstrate at least four properties:</p>
+                <ul>
+                <li>It reproduces the model ranking obtained from the
+                broader candidate pool.</li>
+                <li>It is more stable than random subsets of the same
+                size.</li>
+                <li>It reduces the required number of samples, tokens,
+                inference time, and financial cost.</li>
+                <li>It produces clear and interpretable capability
+                gradients across the Easy, Medium, and Hard tiers.</li>
+                </ul>
+                <p>We therefore measure ranking fidelity using Spearman
+                correlation, Kendall correlation, and pairwise ranking
+                agreement. Repeated random sampling and bootstrap
+                confidence intervals are used to assess stability.
+                “Compact” is not merely an adjective describing file
+                size. It is a statistical commitment that must be
+                validated empirically.</p>
+                <p>The tinyBenchmarks study has already shown that
+                carefully designed small subsets can estimate model
+                performance with far fewer examples than full benchmarks
+                require [6]. HealthCoreBench extends this question to a
+                broader medical setting: when tasks span medical
+                knowledge, clinical reasoning, safety, and multimodal
+                understanding, can we preserve ranking fidelity,
+                coverage, and medical validity at the same time?</p>
+                <h2
+                id="how-does-healthcorebench-relate-to-healthbench">How
+                does HealthCoreBench relate to HealthBench?</h2>
+                <p>HealthBench evaluates model behavior in 5,000
+                realistic, multi-turn healthcare conversations using
+                48,562 physician-authored rubric criteria. It examines
+                qualities including accuracy, communication, safety, and
+                instruction following [7]. It represents an important
+                shift from examination-style questions toward realistic,
+                open-ended healthcare interaction.</p>
+                <p>HealthCoreBench addresses a different problem.</p>
+                <p>HealthBench provides deep evaluation within one broad
+                class of open-ended healthcare interactions.
+                HealthCoreBench addresses the highly fragmented
+                ecosystem of language and multimodal medical benchmarks.
+                It standardizes execution across heterogeneous tasks and
+                curates a compact, stratified, and traceable core set
+                from a much wider candidate pool.</p>
+                <p>The former emphasizes fine-grained behavioral
+                criteria in realistic conversations. The latter
+                emphasizes cross-task capability measurement and
+                evaluation efficiency. They are complementary rather
+                than interchangeable.</p>
+                <h2
+                id="the-question-should-not-only-be-who-scored-higher">The
+                question should not only be “Who scored higher?”</h2>
+                <p>A model leaderboard compresses complex capabilities
+                into a column of numbers. For medical AI, however, more
+                important questions remain:</p>
+                <ul>
+                <li>Does the improvement come from medical knowledge,
+                clinical reasoning, or adaptation to dataset
+                patterns?</li>
+                <li>If a model is stronger on text tasks, does it also
+                genuinely understand medical images?</li>
+                <li>When it fails, has it reached a capability boundary,
+                or encountered a benchmark defect?</li>
+                <li>Does a higher aggregate score hold consistently
+                across specialties, languages, and modalities?</li>
+                <li>How much evaluation cost is actually required to
+                reach the same reliable comparison?</li>
+                </ul>
+                <p>HealthCoreBench aims to move medical evaluation from
+                continually adding more questions toward understanding
+                what evidence each question contributes.</p>
+                <p>It is not intended to certify that a model is ready
+                for clinical use, nor can a static score capture the
+                full complexity of healthcare. Longitudinal decisions,
+                distribution shifts, human–AI collaboration, and the
+                clinical consequences of model errors remain beyond the
+                complete reach of any static benchmark.</p>
+                <p>HealthCoreBench is better understood as a
+                recalibrated measuring instrument: its range should
+                cover current models, its markings should distinguish
+                meaningful capabilities, its readings should be
+                traceable, and its cost should be low enough for
+                researchers to use it repeatedly.</p>
+                <p>Medical evaluation does not lack ore. What it lacks
+                is a map that distinguishes gold from waste rock and
+                dangerous fault lines. We do not always need to search
+                for a new continent. Sometimes, progress begins by
+                returning to familiar mountains and finding the
+                ridgeline that genuinely leads toward the frontier of
+                medical intelligence.</p>
+                <h2 id="project-links">Project Links</h2>
+                <ul>
+                <li>GitHub: <a
+                href="https://github.com/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer">FreedomIntelligence/HealthCoreBench</a></li>
+                <li>Hugging Face: <a
+                href="https://huggingface.co/datasets/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer">FreedomIntelligence/HealthCoreBench</a></li>
+                </ul>
+            </article>
+            <aside class="article-references" aria-label="References">
+                <span>References</span>
+                <ol>
+                    <li>Gema et al. <em>Are We Done with MMLU?</em> NAACL 2025. <a href="https://aclanthology.org/2025.naacl-long.262/" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+                    <li>Asadi et al. <em>MIRAGE: The Illusion of Visual Understanding.</em> 2026. <a href="https://arxiv.org/abs/2603.21687" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+                    <li>Xu et al. <em>MedEvalKit: A Unified Medical Evaluation Framework.</em> <a href="https://github.com/alibaba-damo-academy/MedEvalKit" target="_blank" rel="noopener noreferrer">Project ↗</a></li>
+                    <li>Warner et al. <em>Medmarks: A Comprehensive Open-Source LLM Benchmark Suite for Medical Tasks.</em> 2026. <a href="https://arxiv.org/abs/2605.01417" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+                    <li>Nguyen et al. <em>A Benchmark for Grounded Medical Visual Question Answering.</em> IJCAI 2025. <a href="https://www.ijcai.org/proceedings/2025/0853.pdf" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+                    <li>Polo et al. <em>tinyBenchmarks: Evaluating LLMs with Fewer Examples.</em> ICML 2024. <a href="https://proceedings.mlr.press/v235/maia-polo24a.html" target="_blank" rel="noopener noreferrer">Paper ↗</a></li>
+                    <li>OpenAI. <em>HealthBench: Evaluating Large Language Models Towards Improved Human Health.</em> 2025. <a href="https://arxiv.org/abs/2505.08775" target="_blank" rel="noopener noreferrer">Paper ↗</a> · <a href="https://openai.com/index/healthbench/" target="_blank" rel="noopener noreferrer">Project ↗</a></li>
+                </ol>
+            </aside>
+        </div>
+    </main>
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><img src="https://api.iconify.design/lucide/arrow-up.svg?color=%236b6b6b" alt="" aria-hidden="true"></button>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-copy"><img class="footer-logo" src="/assets/logo.png" alt="">&copy; 2026 HealthCoreBench</span>
+            <div class="footer-socials" aria-label="Social links">
+                <span class="wechat-popover"><button type="button" aria-label="Show WeChat QR code" aria-describedby="wechat-qr-blog-article"><img class="social-icon" src="/assets/wechat.png" alt=""></button><span class="wechat-qr" id="wechat-qr-blog-article" role="tooltip"><img src="/assets/wechat-qr-placeholder.svg" alt="Placeholder WeChat QR code"><span>Scan on WeChat</span></span></span>
+                <a href="https://github.com/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Evaluation Toolkit on GitHub" title="Evaluation Toolkit"><img class="social-icon" src="https://cdn.simpleicons.org/github" alt="" loading="lazy"></a>
+                <a href="https://huggingface.co/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Dataset on Hugging Face" title="Dataset"><img class="social-icon" src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" loading="lazy"></a>
+                <a href="https://x.com/RongshengWang" target="_blank" rel="noopener noreferrer" aria-label="Rongsheng Wang on X" title="Rongsheng Wang on X"><img class="social-icon" src="https://cdn.simpleicons.org/x" alt="" loading="lazy"></a>
+            </div>
+        </div>
+    </footer>
+    <script src="../../main.js?v=20260723p"></script>
+</body>
+</html>
