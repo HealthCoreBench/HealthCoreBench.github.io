@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docs — HealthCoreBench</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="apple-touch-icon" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=20260723n">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="/" class="nav-logo"><img src="/assets/logo.png" alt="">HealthCoreBench</a>
+            <div class="nav-links">
+                <a href="/benchmarks/">Benchmarks</a>
+                <a href="/leaderboard/">Leaderboard</a>
+                <a href="/blogs/">Blogs</a>
+                <a href="/docs/" aria-current="page">Docs</a>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+                    <img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true">
+                    <img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true">
+                </button>
+            </div>
+            <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+        </nav>
+    </header>
+    <div class="mobile-menu">
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/leaderboard/">Leaderboard</a>
+        <a href="/blogs/">Blogs</a>
+        <a href="/docs/" aria-current="page">Docs</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true">
+            <img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true">
+        </button>
+    </div>
+
+    <main class="docs-page">
+        <section class="catalog-hero docs-hero">
+            <div class="container">
+                <p class="catalog-eyebrow">Documentation</p>
+                <h1>Docs</h1>
+                <p>Quick reference for accessing HealthCoreBench data and running model evaluation.</p>
+            </div>
+        </section>
+
+        <section class="docs-section">
+            <div class="container docs-layout">
+                <aside class="docs-nav" aria-label="Documentation navigation">
+                    <span>On this page</span>
+                    <a href="#overview">Overview</a>
+                    <a href="#quick-start">Quick start</a>
+                    <a href="#data">Data format</a>
+                    <a href="#evaluation">Evaluation</a>
+                    <a href="#resources">Resources</a>
+                </aside>
+
+                <article class="docs-content">
+                    <div class="docs-notice"><span>Draft</span>This documentation is an initial outline and will be expanded.</div>
+
+                    <section id="overview">
+                        <p class="docs-section-number">01</p>
+                        <h2>Overview</h2>
+                        <p>HealthCoreBench is a compact medical benchmark for evaluating language and multimodal models. It covers medical knowledge, clinical reasoning, visual understanding, and safety across Normal and Hard evaluation sets.</p>
+                    </section>
+
+                    <section id="quick-start">
+                        <p class="docs-section-number">02</p>
+                        <h2>Quick start</h2>
+                        <p>Clone the evaluation toolkit and follow the repository instructions to install dependencies and configure model access.</p>
+                        <pre><code>git clone https://github.com/FreedomIntelligence/HealthCoreBench.git
+cd HealthCoreBench
+# Installation and evaluation commands will be added here.</code></pre>
+                    </section>
+
+                    <section id="data">
+                        <p class="docs-section-number">03</p>
+                        <h2>Data format</h2>
+                        <p>Each item contains a task instruction, textual input, optional multimodal input, reference answer, evaluation metadata, source information, and difficulty assignment.</p>
+                        <div class="docs-schema">
+                            <span>instruction</span><span>input</span><span>media</span><span>reference</span><span>metadata</span><span>difficulty</span>
+                        </div>
+                    </section>
+
+                    <section id="evaluation">
+                        <p class="docs-section-number">04</p>
+                        <h2>Evaluation</h2>
+                        <p>Language and multimodal models are evaluated separately. Results are reported for Normal, Hard, and Overall performance. Detailed scoring rules and reproducibility guidance will be included in a future update.</p>
+                    </section>
+
+                    <section id="resources">
+                        <p class="docs-section-number">05</p>
+                        <h2>Resources</h2>
+                        <div class="docs-resource-grid">
+                            <a href="https://github.com/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>Evaluation Toolkit</strong><i>↗</i></a>
+                            <a href="https://huggingface.co/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer"><span>Hugging Face</span><strong>Dataset</strong><i>↗</i></a>
+                            <a href="/benchmarks/"><span>Website</span><strong>Benchmark Catalog</strong><i>→</i></a>
+                        </div>
+                    </section>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><img src="https://api.iconify.design/lucide/arrow-up.svg?color=%236b6b6b" alt="" aria-hidden="true"></button>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-copy"><img class="footer-logo" src="/assets/logo.png" alt="">&copy; 2026 HealthCoreBench</span>
+            <div class="footer-socials" aria-label="Social links">
+                <span class="wechat-popover"><button type="button" aria-label="Show WeChat QR code" aria-describedby="wechat-qr-docs"><img class="social-icon" src="/assets/wechat.png" alt=""></button><span class="wechat-qr" id="wechat-qr-docs" role="tooltip"><img src="/assets/wechat-qr-placeholder.svg" alt="Placeholder WeChat QR code"><span>Scan on WeChat</span></span></span>
+                <a href="https://github.com/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Evaluation Toolkit on GitHub" title="Evaluation Toolkit"><img class="social-icon" src="https://cdn.simpleicons.org/github" alt="" loading="lazy"></a>
+                <a href="https://huggingface.co/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Dataset on Hugging Face" title="Dataset"><img class="social-icon" src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" loading="lazy"></a>
+                <a href="https://x.com/RongshengWang" target="_blank" rel="noopener noreferrer" aria-label="Rongsheng Wang on X" title="Rongsheng Wang on X"><img class="social-icon" src="https://cdn.simpleicons.org/x" alt="" loading="lazy"></a>
+            </div>
+        </div>
+    </footer>
+    <script src="../main.js?v=20260723n"></script>
+</body>
+</html>

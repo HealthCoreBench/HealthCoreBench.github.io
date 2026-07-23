@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+  <title id="title">WeChat QR placeholder</title>
+  <desc id="desc">Placeholder graphic to be replaced with the official WeChat QR code.</desc>
+  <rect width="180" height="180" rx="8" fill="#fff"/>
+  <g fill="#171717">
+    <path d="M18 18h50v50H18zm8 8v34h34V26zm8 8h18v18H34zM112 18h50v50h-50zm8 8v34h34V26zm8 8h18v18h-18zM18 112h50v50H18zm8 8v34h34v-34zm8 8h18v18H34z"/>
+    <path d="M82 18h12v12H82zm16 0h8v22h-8zM78 38h12v10H78zm18 8h10v10H96zM76 58h18v10H76zm4 18h10v10H80zm18-8h12v18H98zm18 8h12v10h-12zm18 0h28v10h-28zM76 92h18v10H76zm24 0h10v26h-10zm16 0h18v10h-18zm24 0h22v10h-22zM76 112h10v18H76zm16 12h10v12H92zm18-8h12v10h-12zm18-8h10v28h-10zm18 0h16v10h-16zM76 140h20v10H76zm28 0h10v22h-10zm18 0h16v10h-16zm24-12h16v34h-10v-12h-16v-10h10zM82 156h12v6H82zm40 0h18v6h-18z"/>
+  </g>
+  <rect x="52" y="78" width="76" height="24" rx="12" fill="#fff" stroke="#171717" stroke-width="2"/>
+  <text x="90" y="94" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#171717">PLACEHOLDER</text>
+</svg>

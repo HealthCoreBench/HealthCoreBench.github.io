@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard — HealthCoreBench</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="apple-touch-icon" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=20260723m">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="/" class="nav-logo"><img src="/assets/logo.png" alt="">HealthCoreBench</a>
+            <div class="nav-links">
+                <a href="/benchmarks/">Benchmarks</a>
+                <a href="/leaderboard/" aria-current="page">Leaderboard</a>
+                <a href="/blogs/">Blogs</a>
+                <a href="/docs/">Docs</a>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+                    <img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true">
+                    <img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true">
+                </button>
+            </div>
+            <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+        </nav>
+    </header>
+    <div class="mobile-menu">
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/leaderboard/" aria-current="page">Leaderboard</a>
+        <a href="/blogs/">Blogs</a>
+        <a href="/docs/">Docs</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true">
+            <img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true">
+        </button>
+    </div>
+
+    <main class="leaderboard-page">
+        <section class="leaderboard-hero">
+            <div class="container leaderboard-hero-layout">
+                <div>
+                    <p class="catalog-eyebrow">Model evaluation</p>
+                    <h1>Leaderboard</h1>
+                    <p>Compare frontier and medically specialized models across the language and multimodal settings of HealthCoreBench.</p>
+                </div>
+                <aside class="results-status" aria-label="Results status">
+                    <span class="status-indicator"></span>
+                    <div><small>Current status</small><strong>Results in preparation</strong><p>Scores will be published after evaluation and verification.</p></div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="leaderboard-detail-section">
+            <div class="container">
+                <div class="leaderboard-detail-summary">
+                    <div><strong>9</strong><span>Language models</span></div>
+                    <div><strong>7</strong><span>Multimodal models</span></div>
+                    <div><strong>3</strong><span>Reported scores</span></div>
+                </div>
+
+                <div class="leaderboard-controls">
+                    <div class="leaderboard-switch" role="tablist" aria-label="Leaderboard modality">
+                        <button class="leaderboard-tab is-active" id="language-tab" type="button" role="tab" aria-selected="true" aria-controls="language-leaderboard" data-leaderboard="language">Language <span>9</span></button>
+                        <button class="leaderboard-tab" id="multimodal-tab" type="button" role="tab" aria-selected="false" aria-controls="multimodal-leaderboard" data-leaderboard="multimodal">Multimodal <span>7</span></button>
+                    </div>
+                    <div class="leaderboard-legend" aria-label="Model category legend">
+                        <span><i class="legend-swatch legend-swatch--frontier"></i>Frontier</span>
+                        <span><i class="legend-swatch legend-swatch--medical"></i>Medical</span>
+                    </div>
+                </div>
+
+                <div class="leaderboard-wrap leaderboard-panel is-active" id="language-leaderboard" role="tabpanel" aria-labelledby="language-tab">
+                    <table class="leaderboard-table leaderboard-table--detail">
+                        <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Normal</th><th scope="col">Hard</th><th scope="col">Overall</th></tr></thead>
+                        <tbody>
+                            <tr><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/openai.png" alt="">GPT-5.6 Sol</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td class="rank">—</td><th scope="row"><span class="model-name"><img src="https://api.iconify.design/simple-icons/anthropic.svg?color=%236b6b6b" alt="">Claude Opus 4.8</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/kimi.png" alt="">Kimi K3</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/deepseek.png" alt="">DeepSeek-V4 Pro</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/baichuan.png" alt="">Baichuan-M3-235B</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/freedomai.png" alt="">HuatuoGPT-o1</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/freedomai.png" alt="">HuatuoGPT-3</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/baichuan.png" alt="">Baichuan-M4</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/deepmind.png" alt="">MedGemma-27B-Text</span></th><td>—</td><td>—</td><td>—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="leaderboard-wrap leaderboard-panel" id="multimodal-leaderboard" role="tabpanel" aria-labelledby="multimodal-tab" hidden>
+                    <table class="leaderboard-table leaderboard-table--detail">
+                        <thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">Normal</th><th scope="col">Hard</th><th scope="col">Overall</th></tr></thead>
+                        <tbody>
+                            <tr><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/openai.png" alt="">GPT-5.6 Sol</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/kimi.png" alt="">Kimi K3</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td class="rank">—</td><th scope="row"><span class="model-name"><img src="https://api.iconify.design/simple-icons/anthropic.svg?color=%236b6b6b" alt="">Claude Opus 4.8</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/freedomai.png" alt="">HuatuoGPT-Vision</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/freedomai.png" alt="">HuatuoGPT-Vision2</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/deepmind.png" alt="">MedGemma-4B</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">—</td><th scope="row"><span class="model-name"><img src="/assets/deepmind.png" alt="">MedGemma-1.5-4B</span></th><td>—</td><td>—</td><td>—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="leaderboard-note">Rows with a tinted background indicate medically specialized models. Rankings will follow Overall score once verified results are available.</p>
+            </div>
+        </section>
+
+        <section class="score-guide-section">
+            <div class="container">
+                <div class="score-guide-heading"><p class="catalog-eyebrow">Reading the results</p><h2>Three views of performance</h2></div>
+                <div class="score-guide-grid">
+                    <article><span>01</span><h3>Normal</h3><p>Performance on the standard evaluation set, covering the broader range of retained medical tasks.</p></article>
+                    <article><span>02</span><h3>Hard</h3><p>Performance on the most challenging validated items that probe stronger and frontier systems.</p></article>
+                    <article><span>03</span><h3>Overall</h3><p>The aggregate score used to order the leaderboard after all results pass consistency checks.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="evaluation-notes-section">
+            <div class="container evaluation-notes-layout">
+                <div><p class="catalog-eyebrow">Evaluation notes</p><h2>Comparable by design</h2></div>
+                <div class="evaluation-notes-list">
+                    <p><strong>Consistent inputs.</strong> Models receive the same task content while retaining their native chat templates.</p>
+                    <p><strong>Modality-aware evaluation.</strong> Language and multimodal models are reported on separate leaderboards.</p>
+                    <p><strong>Verified release.</strong> Blank scores indicate unpublished results, not zero performance.</p>
+                    <p><strong>Research use.</strong> Benchmark performance measures model capability and does not certify clinical readiness.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><img src="https://api.iconify.design/lucide/arrow-up.svg?color=%236b6b6b" alt="" aria-hidden="true"></button>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-copy"><img class="footer-logo" src="/assets/logo.png" alt="">&copy; 2026 HealthCoreBench</span>
+            <div class="footer-socials" aria-label="Social links">
+                <span class="wechat-popover"><button type="button" aria-label="Show WeChat QR code" aria-describedby="wechat-qr-leaderboard"><img class="social-icon" src="/assets/wechat.png" alt=""></button><span class="wechat-qr" id="wechat-qr-leaderboard" role="tooltip"><img src="/assets/wechat-qr-placeholder.svg" alt="Placeholder WeChat QR code"><span>Scan on WeChat</span></span></span>
+                <a href="https://github.com/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Evaluation Toolkit on GitHub" title="Evaluation Toolkit"><img class="social-icon" src="https://cdn.simpleicons.org/github" alt="" loading="lazy"></a>
+                <a href="https://huggingface.co/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Dataset on Hugging Face" title="Dataset"><img class="social-icon" src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" loading="lazy"></a>
+                <a href="https://x.com/RongshengWang" target="_blank" rel="noopener noreferrer" aria-label="Rongsheng Wang on X" title="Rongsheng Wang on X"><img class="social-icon" src="https://cdn.simpleicons.org/x" alt="" loading="lazy"></a>
+            </div>
+        </div>
+    </footer>
+    <script src="../main.js?v=20260723m"></script>
+</body>
+</html>

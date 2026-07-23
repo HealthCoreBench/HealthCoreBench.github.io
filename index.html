@@ -3,23 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Word World - Modeling the world. Understanding the rules</title>
+    <title>HealthCoreBench - Modeling the world. Understanding the rules</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="apple-touch-icon" href="/assets/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20260723o">
 </head>
 <body>
     <!-- Navigation -->
     <header class="header header--home">
         <nav class="nav">
-            <a href="/" class="nav-logo nav-logo--hidden">WORD WORLD</a>
+            <a href="/" class="nav-logo nav-logo--hidden">HealthCoreBench</a>
             <div class="nav-links">
-                <a href="/research/">Research</a>
-                <a href="/tinker/">Advancements</a>
-                <a href="/news/">News</a>
+                <a href="/benchmarks/">Benchmarks</a>
+                <a href="/leaderboard/">Leaderboard</a>
+                <a href="/blogs/">Blogs</a>
+                <a href="/docs/">Docs</a>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+                    <img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true">
+                    <img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true">
+                </button>
             </div>
-            <button class="nav-toggle" aria-label="Toggle menu">
+            <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
                 <span></span>
                 <span></span>
             </button>
@@ -28,22 +35,239 @@
 
     <!-- Mobile Menu -->
     <div class="mobile-menu">
-        <a href="/research/">Research</a>
-        <a href="/tinker/">Advancements</a>
-        <a href="/news/">News</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/leaderboard/">Leaderboard</a>
+        <a href="/blogs/">Blogs</a>
+        <a href="/docs/">Docs</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true">
+            <img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true">
+        </button>
     </div>
 
     <!-- Hero Section -->
     <main>
         <section class="hero">
             <div class="container">
-                <div class="home-logo">
-                    <span class="home-logo-text">WORD<span class="mouth-container"><svg class="mouth" viewBox="0 0 40 24" width="40" height="24"><path class="mouth-upper" d="M5,12 Q20,12 35,12" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round"/><path class="mouth-lower" d="M5,12 Q20,12 35,12" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-linecap="round"/></svg></span>WORLD</span>
+                <div class="home-logo" aria-label="HealthCoreBench">
+                    <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+                    <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
+                    <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
+                    <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+                    <div class="bio-field" aria-hidden="true">
+                        <svg class="bio-symbol bio-symbol--dna" viewBox="0 0 64 88">
+                            <path d="M14 4 C52 20 52 36 14 52 C-2 59 4 73 48 84" />
+                            <path d="M50 4 C12 20 12 36 50 52 C66 59 60 73 16 84" />
+                            <path d="M20 10 H44 M11 25 H53 M11 43 H53 M20 58 H44 M18 76 H46" />
+                        </svg>
+                        <svg class="bio-symbol bio-symbol--cell" viewBox="0 0 80 80">
+                            <path d="M68 36 C74 53 58 70 40 72 C21 74 7 59 9 40 C11 22 24 8 42 9 C55 10 64 23 68 36Z" />
+                            <circle cx="40" cy="40" r="12" />
+                            <circle cx="44" cy="37" r="3" />
+                            <path d="M20 35 Q27 28 33 32 M49 56 Q57 51 60 44" />
+                        </svg>
+                        <svg class="bio-symbol bio-symbol--rna" viewBox="0 0 120 54">
+                            <path d="M3 35 C18 4 32 52 47 22 C62 -8 76 45 91 17 C100 1 108 11 117 29" />
+                            <circle cx="18" cy="21" r="2.5" /><circle cx="47" cy="22" r="2.5" />
+                            <circle cx="76" cy="28" r="2.5" /><circle cx="105" cy="15" r="2.5" />
+                        </svg>
+                        <svg class="bio-symbol bio-symbol--molecule" viewBox="0 0 84 72">
+                            <path d="M17 39 L39 17 L67 29 L58 57 L29 60 Z M39 17 L58 57" />
+                            <circle cx="17" cy="39" r="5" /><circle cx="39" cy="17" r="5" />
+                            <circle cx="67" cy="29" r="5" /><circle cx="58" cy="57" r="5" />
+                            <circle cx="29" cy="60" r="5" />
+                        </svg>
+                        <span class="bio-particle bio-particle--one"></span>
+                        <span class="bio-particle bio-particle--two"></span>
+                        <span class="bio-particle bio-particle--three"></span>
+                    </div>
+                    <span class="home-logo-text" data-text="HealthCoreBench">HealthCoreBench</span>
+                    <svg class="home-logo-signal" viewBox="0 0 760 54" preserveAspectRatio="none" aria-hidden="true">
+                        <path class="signal-rail" d="M0 28 H194 L209 28 L220 13 L234 43 L249 5 L266 48 L282 28 H469 L484 28 L494 18 L506 37 L518 11 L533 43 L547 28 H760" />
+                        <path class="signal-pulse" pathLength="1" d="M0 28 H194 L209 28 L220 13 L234 43 L249 5 L266 48 L282 28 H469 L484 28 L494 18 L506 37 L518 11 L533 43 L547 28 H760" />
+                    </svg>
                 </div>
-                <div class="mission-statement">
-                    <p class="pillar-text">
-                        Our research teams are dedicated to building <a href="https://en.wikipedia.org/wiki/World_model_(artificial_intelligence)" class="inline-link"><strong>world models</strong></a> that capture the fundamental structure of the <strong>physical world</strong>, from the laws of physics governing motion and interaction to the complex dynamics of real environments. We believe that truly intelligent systems must develop rich internal representations of how the world works, learning not just statistical patterns but the causal mechanisms and <em>physical laws</em> that underlie observable phenomena. By grounding AI in the principles that govern our universe, we aim to create models that can reason about unseen situations, predict future states with physical plausibility, and ultimately enable machines to perceive, plan, and act in ways that respect the deep regularities of nature. This is the path toward AI that does not merely correlate but genuinely <em>understands</em>.
+                <div class="hero-overview">
+                    <div class="mission-statement">
+                        <p class="pillar-text">
+                            Our research teams are dedicated to building <a href="https://en.wikipedia.org/wiki/World_model_(artificial_intelligence)" class="inline-link"><strong>world models</strong></a> that capture the fundamental structure of the <strong>physical world</strong>, from the laws of physics governing motion and interaction to the complex dynamics of real environments. We believe that truly intelligent systems must develop rich internal representations of how the world works, learning not just statistical patterns but the causal mechanisms and <em>physical laws</em> that underlie observable phenomena. By grounding AI in the principles that govern our universe, we aim to create models that can reason about unseen situations, predict future states with physical plausibility, and ultimately enable machines to perceive, plan, and act in ways that respect the deep regularities of nature. This is the path toward AI that does not merely correlate but genuinely <em>understands</em>.
+                        </p>
+                    </div>
+                    <figure class="overview-visual">
+                        <svg class="overview-diagram" viewBox="0 0 520 500" role="img" aria-labelledby="overview-title overview-desc">
+                            <title id="overview-title">HealthCoreBench curation overview</title>
+                            <desc id="overview-desc">One hundred and seven medical benchmark entries, including seventy-one text and thirty-six multimodal benchmarks, are progressively filtered and audited to form a compact medical evaluation.</desc>
+                            <defs>
+                                <radialGradient id="core-glow"><stop offset="0" class="core-glow-start"/><stop offset="1" class="core-glow-end"/></radialGradient>
+                                <linearGradient id="difficulty-spectrum" x1="0" x2="1"><stop offset="0" class="spectrum-easy"/><stop offset="0.5" class="spectrum-medium"/><stop offset="1" class="spectrum-hard"/></linearGradient>
+                                <filter id="soft-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+                            </defs>
+
+                            <rect class="atlas-frame" x="18" y="12" width="484" height="476" rx="18"/>
+                            <path class="atlas-grid" d="M42 44H478 M42 92H478 M42 140H478 M42 188H478 M42 236H478 M42 284H478 M42 332H478 M42 380H478 M42 428H478 M90 30V468 M138 30V468 M186 30V468 M234 30V468 M282 30V468 M330 30V468 M378 30V468 M426 30V468"/>
+
+                            <text class="atlas-label" x="42" y="42">SOURCE LANDSCAPE</text>
+                            <text class="atlas-label" x="478" y="42" text-anchor="end">71 TEXT  ·  36 MULTIMODAL</text>
+                            <text class="atlas-number" x="260" y="105" text-anchor="middle">107</text>
+                            <text class="atlas-caption" x="260" y="126" text-anchor="middle">MEDICAL BENCHMARK ENTRIES</text>
+
+                            <g class="source-field">
+                                <circle cx="83" cy="74" r="3"/><circle cx="112" cy="105" r="2"/><circle cx="142" cy="67" r="4"/><circle cx="170" cy="113" r="2.5"/>
+                                <circle cx="198" cy="77" r="2"/><circle cx="225" cy="117" r="3"/><circle cx="294" cy="114" r="2"/><circle cx="322" cy="75" r="3.5"/>
+                                <circle cx="350" cy="110" r="2"/><circle cx="378" cy="67" r="3"/><circle cx="407" cy="106" r="4"/><circle cx="438" cy="77" r="2"/>
+                            </g>
+
+                            <path class="funnel-line" d="M58 146 C104 146 126 162 160 188 M462 146 C416 146 394 162 360 188"/>
+                            <path class="funnel-line funnel-line--inner" d="M160 188 C190 208 212 216 260 218 C308 216 330 208 360 188"/>
+
+                            <g class="gate gate--one">
+                                <line x1="92" y1="188" x2="428" y2="188"/>
+                                <circle cx="92" cy="188" r="4"/><circle cx="428" cy="188" r="4"/>
+                                <text x="108" y="179">01  PROGRESSIVE FILTERING</text>
+                                <text class="gate-meta" x="412" y="179" text-anchor="end">SATURATION ↓</text>
+                            </g>
+                            <g class="gate gate--two">
+                                <line x1="132" y1="232" x2="388" y2="232"/>
+                                <circle cx="132" cy="232" r="4"/><circle cx="388" cy="232" r="4"/>
+                                <text x="148" y="223">02  CLINICAL AUDIT</text>
+                                <text class="gate-meta" x="372" y="223" text-anchor="end">RELIABILITY ↑</text>
+                            </g>
+
+                            <circle class="core-halo" cx="260" cy="340" r="100"/>
+                            <circle class="core-orbit core-orbit--outer" cx="260" cy="340" r="82"/>
+                            <circle class="core-orbit core-orbit--inner" cx="260" cy="340" r="58"/>
+                            <circle class="core-disc" cx="260" cy="340" r="46"/>
+                            <text class="core-monogram" x="260" y="337" text-anchor="middle">HCB</text>
+                            <text class="core-subtitle" x="260" y="355" text-anchor="middle">CURATED CORE</text>
+
+                            <g class="capability capability--knowledge"><circle cx="260" cy="258" r="6"/><text x="260" y="247" text-anchor="middle">KNOWLEDGE</text></g>
+                            <g class="capability capability--reasoning"><circle cx="342" cy="340" r="6"/><text x="357" y="344">REASONING</text></g>
+                            <g class="capability capability--multimodal"><circle cx="260" cy="422" r="6"/><text x="260" y="443" text-anchor="middle">MULTIMODAL</text></g>
+                            <g class="capability capability--safety"><circle cx="178" cy="340" r="6"/><text x="163" y="344" text-anchor="end">SAFETY</text></g>
+
+                            <text class="atlas-label" x="42" y="464">DIFFICULTY SPECTRUM</text>
+                            <text class="spectrum-label" x="205" y="464" text-anchor="end">EASY</text>
+                            <line class="spectrum-track" x1="220" y1="460" x2="430" y2="460"/>
+                            <circle class="spectrum-node" cx="220" cy="460" r="4"/><circle class="spectrum-node" cx="325" cy="460" r="4"/><circle class="spectrum-node" cx="430" cy="460" r="4"/>
+                            <text class="spectrum-label" x="325" y="480" text-anchor="middle">MEDIUM</text><text class="spectrum-label" x="445" y="464">HARD</text>
+                        </svg>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benchmarks -->
+        <section class="showcase-section" id="benchmarks">
+            <div class="container">
+                <div class="showcase-header">
+                    <h2 class="section-title">Benchmarks</h2>
+                    <p class="section-intro">
+                        Explore 107 medical benchmarks spanning text and multimodal evaluation,
+                        from foundational knowledge to clinical reasoning and visual understanding.
                     </p>
+                </div>
+                <div class="benchmark-grid">
+                    <article class="benchmark-item">
+                        <span class="benchmark-label">Text evaluation</span>
+                        <h3>Language Benchmarks</h3>
+                        <p>Medical knowledge, clinical reasoning, long-context understanding, safety, and multilingual healthcare tasks.</p>
+                        <div class="benchmark-metrics"><span>71 benchmarks</span><span>Text</span></div>
+                    </article>
+                    <article class="benchmark-item">
+                        <span class="benchmark-label">Visual evaluation</span>
+                        <h3>Multimodal Benchmarks</h3>
+                        <p>Medical images, video, waveforms, documents, and cross-modal clinical evidence across diverse specialties.</p>
+                        <div class="benchmark-metrics"><span>36 benchmarks</span><span>Multimodal</span></div>
+                    </article>
+                    <article class="benchmark-item">
+                        <span class="benchmark-label">Task formats</span>
+                        <h3>Beyond Multiple Choice</h3>
+                        <p>Single- and multiple-choice questions, open-ended generation, classification, localization, and interactive agents.</p>
+                        <div class="benchmark-metrics"><span>6 formats</span><span>Searchable</span></div>
+                    </article>
+                    <article class="benchmark-item">
+                        <span class="benchmark-label">Medical coverage</span>
+                        <h3>From Knowledge to Practice</h3>
+                        <p>Coverage includes examinations, patient cases, EHRs, radiology, pathology, surgery, genomics, ethics, and safety.</p>
+                        <div class="benchmark-metrics"><span>Diverse modalities</span><span>Multilingual</span></div>
+                    </article>
+                </div>
+                <a class="section-link" href="/benchmarks/">View all benchmarks <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </section>
+
+        <!-- Leaderboard -->
+        <section class="showcase-section" id="leaderboard">
+            <div class="container">
+                <div class="showcase-header">
+                    <h2 class="section-title">Leaderboard</h2>
+                    <p class="section-intro">
+                        Frontier and medically specialized models evaluated across language and multimodal settings.
+                    </p>
+                </div>
+                <div class="leaderboard-controls">
+                    <div class="leaderboard-switch" role="tablist" aria-label="Leaderboard modality">
+                        <button class="leaderboard-tab is-active" id="language-tab" type="button" role="tab" aria-selected="true" aria-controls="language-leaderboard" data-leaderboard="language">Language <span>9</span></button>
+                        <button class="leaderboard-tab" id="multimodal-tab" type="button" role="tab" aria-selected="false" aria-controls="multimodal-leaderboard" data-leaderboard="multimodal">Multimodal <span>7</span></button>
+                    </div>
+                    <div class="leaderboard-legend" aria-label="Model category legend">
+                        <span><i class="legend-swatch legend-swatch--frontier"></i>Frontier</span>
+                        <span><i class="legend-swatch legend-swatch--medical"></i>Medical</span>
+                    </div>
+                </div>
+                <div class="leaderboard-wrap leaderboard-panel is-active" id="language-leaderboard" role="tabpanel" aria-labelledby="language-tab">
+                    <table class="leaderboard-table">
+                        <thead><tr><th scope="col">No.</th><th scope="col">Model</th><th scope="col">Normal</th><th scope="col">Hard</th><th scope="col">Overall</th></tr></thead>
+                        <tbody>
+                            <tr><td class="rank">01</td><th scope="row"><span class="model-name"><img src="/assets/openai.png" alt="">GPT-5.6 Sol</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td class="rank">02</td><th scope="row"><span class="model-name"><img src="https://api.iconify.design/simple-icons/anthropic.svg?color=%236b6b6b" alt="">Claude Opus 4.8</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td class="rank">03</td><th scope="row"><span class="model-name"><img src="/assets/kimi.png" alt="">Kimi K3</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td class="rank">04</td><th scope="row"><span class="model-name"><img src="/assets/deepseek.png" alt="">DeepSeek-V4 Pro</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">05</td><th scope="row"><span class="model-name"><img src="/assets/baichuan.png" alt="">Baichuan-M3-235B</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">06</td><th scope="row"><span class="model-name"><img src="/assets/freedomai.png" alt="">HuatuoGPT-o1</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">07</td><th scope="row"><span class="model-name"><img src="/assets/freedomai.png" alt="">HuatuoGPT-3</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">08</td><th scope="row"><span class="model-name"><img src="/assets/baichuan.png" alt="">Baichuan-M4</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">09</td><th scope="row"><span class="model-name"><img src="/assets/deepmind.png" alt="">MedGemma-27B-Text</span></th><td>—</td><td>—</td><td>—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="leaderboard-wrap leaderboard-panel" id="multimodal-leaderboard" role="tabpanel" aria-labelledby="multimodal-tab" hidden>
+                    <table class="leaderboard-table">
+                        <thead><tr><th scope="col">No.</th><th scope="col">Model</th><th scope="col">Normal</th><th scope="col">Hard</th><th scope="col">Overall</th></tr></thead>
+                        <tbody>
+                            <tr><td class="rank">01</td><th scope="row"><span class="model-name"><img src="/assets/openai.png" alt="">GPT-5.6 Sol</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td class="rank">02</td><th scope="row"><span class="model-name"><img src="/assets/kimi.png" alt="">Kimi K3</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr><td class="rank">03</td><th scope="row"><span class="model-name"><img src="https://api.iconify.design/simple-icons/anthropic.svg?color=%236b6b6b" alt="">Claude Opus 4.8</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">04</td><th scope="row"><span class="model-name"><img src="/assets/freedomai.png" alt="">HuatuoGPT-Vision</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">05</td><th scope="row"><span class="model-name"><img src="/assets/freedomai.png" alt="">HuatuoGPT-Vision2</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">06</td><th scope="row"><span class="model-name"><img src="/assets/deepmind.png" alt="">MedGemma-4B</span></th><td>—</td><td>—</td><td>—</td></tr>
+                            <tr class="medical-model-row"><td class="rank">07</td><th scope="row"><span class="model-name"><img src="/assets/deepmind.png" alt="">MedGemma-1.5-4B</span></th><td>—</td><td>—</td><td>—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="section-actions">
+                    <a class="section-link" href="/leaderboard/">View full leaderboard <span aria-hidden="true">&rarr;</span></a>
+                    <a class="section-link" href="/submit/">Submit your model <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Organizations -->
+        <section class="showcase-section organizations-section" id="organizations">
+            <div class="container">
+                <div class="showcase-header">
+                    <h2 class="section-title">Who uses HealthCoreBench</h2>
+                    <p class="section-intro">
+                        Used by teams building and evaluating the next generation of health AI systems.
+                    </p>
+                </div>
+                <div class="organization-grid" aria-label="Organizations using HealthCoreBench">
+                    <div class="organization-logo organization-logo--cuhksz">
+                        <img src="/assets/cuhk-sz.png" alt="The Chinese University of Hong Kong, Shenzhen crest" loading="lazy">
+                        <span class="organization-name"><strong>Freedom AI</strong><small>CUHK-Shenzhen</small></span>
+                    </div>
+                    <div class="organization-logo organization-logo--brand"><img src="/assets/baichuan.png" alt="Baichuan Inc. logo" loading="lazy"><span class="organization-brand-name">Baichuan Inc.</span></div>
+                    <div class="organization-logo organization-logo--actava"><img src="/assets/actava.png" alt="actAVA" loading="lazy"></div>
                 </div>
             </div>
         </section>
@@ -51,39 +275,52 @@
         <!-- Join Us / CTA -->
         <section class="cta" id="join-us">
             <div class="container">
-                <div class="pillar-content">
-                    <h2 class="cta-title">Come build with us</h2>
-                    <p class="cta-text">
-                        We're assembling a team of researchers and engineers who want to
-                        push technical boundaries while delivering real value to as many
-                        people as possible.
-                    </p>
-                    <div class="cta-links">
-                        <div class="tooltip-wrapper">
-                            <a href="#" class="cta-button" id="open-roles-btn">Contact Us</a>
-                            <div class="tooltip" id="email-tooltip">
-                                <span class="tooltip-email" data-email="rongshengwang@link.cuhk.edu.cn">rongshengwang@link.cuhk.edu.cn <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
-                                <span class="tooltip-email" data-email="minghaowu@link.cuhk.edu.cn">minghaowu@link.cuhk.edu.cn <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                <div class="cta-layout">
+                    <div class="cta-content">
+                        <h2 class="cta-title">Come build with us</h2>
+                        <p class="cta-text">
+                            We're assembling a team of researchers and engineers who want to
+                            push technical boundaries while delivering real value to as many
+                            people as possible.
+                        </p>
+                        <div class="cta-links">
+                            <div class="tooltip-wrapper">
+                                <a href="#" class="cta-button" id="open-roles-btn">Contact Us</a>
+                                <div class="tooltip" id="email-tooltip">
+                                    <span class="tooltip-email" data-email="rongshengwang@link.cuhk.edu.cn">rongshengwang@link.cuhk.edu.cn <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                                </div>
                             </div>
+                            <a href="https://x.com/RongshengWang" class="cta-social" target="_blank" rel="noopener noreferrer">Follow on X &rarr;</a>
                         </div>
-                        <a href="#" class="cta-social">Follow us on X →</a>
                     </div>
+                    <figure class="cta-visual">
+                        <img src="/assets/climber-mountain.jpg" alt="A climber ascending a mountain above a wide landscape" loading="lazy">
+                    </figure>
                 </div>
             </div>
         </section>
     </main>
 
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+        <img src="https://api.iconify.design/lucide/arrow-up.svg?color=%236b6b6b" alt="" aria-hidden="true">
+    </button>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container footer-inner">
-            <span class="footer-copy">&copy; 2026 Word World</span>
-            <div class="footer-links">
-                <a href="/legal/tos/">Terms of Service</a>
-                <a href="/legal/privacy/">Privacy Notice</a>
+            <span class="footer-copy"><img class="footer-logo" src="/assets/logo.png" alt="">&copy; 2026 HealthCoreBench</span>
+            <div class="footer-socials" aria-label="Social links">
+                <span class="wechat-popover">
+                    <button type="button" aria-label="Show WeChat QR code" aria-describedby="wechat-qr-home"><img class="social-icon" src="/assets/wechat.png" alt=""></button>
+                    <span class="wechat-qr" id="wechat-qr-home" role="tooltip"><img src="/assets/wechat-qr-placeholder.svg" alt="Placeholder WeChat QR code"><span>Scan on WeChat</span></span>
+                </span>
+                <a href="https://github.com/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Evaluation Toolkit on GitHub" title="Evaluation Toolkit"><img class="social-icon" src="https://cdn.simpleicons.org/github" alt="" loading="lazy"></a>
+                <a href="https://huggingface.co/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Dataset on Hugging Face" title="Dataset"><img class="social-icon" src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" loading="lazy"></a>
+                <a href="https://x.com/RongshengWang" target="_blank" rel="noopener noreferrer" aria-label="Rongsheng Wang on X" title="Rongsheng Wang on X"><img class="social-icon" src="https://cdn.simpleicons.org/x" alt="" loading="lazy"></a>
             </div>
         </div>
     </footer>
 
-    <script src="main.js"></script>
+    <script src="main.js?v=20260723o"></script>
 </body>
 </html>

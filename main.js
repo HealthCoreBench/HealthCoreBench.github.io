@@ -1,11 +1,61 @@
+// Color theme
+const themeStorageKey = 'healthcorebench-theme';
+const themeRoot = document.documentElement;
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+function getStoredTheme() {
+    try {
+        return localStorage.getItem(themeStorageKey);
+    } catch {
+        return null;
+    }
+}
+
+function setTheme(theme, persist = false) {
+    themeRoot.dataset.theme = theme;
+
+    document.querySelectorAll('.theme-toggle').forEach(button => {
+        const nextTheme = theme === 'dark' ? 'light' : 'dark';
+        const label = `Switch to ${nextTheme} mode`;
+        button.setAttribute('aria-label', label);
+        button.setAttribute('title', label);
+    });
+
+    if (persist) {
+        try {
+            localStorage.setItem(themeStorageKey, theme);
+        } catch {
+            // Theme still applies when storage is unavailable.
+        }
+    }
+}
+
+const storedTheme = getStoredTheme();
+setTheme(storedTheme || (systemTheme.matches ? 'dark' : 'light'));
+
+document.querySelectorAll('.theme-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+        const nextTheme = themeRoot.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(nextTheme, true);
+    });
+});
+
+systemTheme.addEventListener('change', event => {
+    if (!getStoredTheme()) {
+        setTheme(event.matches ? 'dark' : 'light');
+    }
+});
+
 // Mobile menu toggle
 const navToggle = document.querySelector('.nav-toggle');
 const mobileMenu = document.querySelector('.mobile-menu');
 
 if (navToggle && mobileMenu) {
     navToggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('active');
-        navToggle.classList.toggle('active');
+        const isOpen = mobileMenu.classList.toggle('active');
+        navToggle.classList.toggle('active', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        document.body.classList.toggle('mobile-menu-open', isOpen);
     });
 }
 
@@ -14,7 +64,11 @@ if (mobileMenu) {
     mobileMenu.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
             mobileMenu.classList.remove('active');
-            if (navToggle) navToggle.classList.remove('active');
+            if (navToggle) {
+                navToggle.classList.remove('active');
+                navToggle.setAttribute('aria-expanded', 'false');
+            }
+            document.body.classList.remove('mobile-menu-open');
         });
     });
 }
@@ -35,7 +89,7 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Apply fade-in to sections
-document.querySelectorAll('.pillar-content, .hero-title, .hero-subtitle, .credentials-text, .cta-title, .cta-text, .cta-links').forEach(el => {
+document.querySelectorAll('.pillar-content, .hero-title, .hero-subtitle, .credentials-text, .overview-visual, .showcase-header, .benchmark-grid, .leaderboard-wrap, .organization-grid, .section-link, .cta-title, .cta-text, .cta-links, .cta-visual').forEach(el => {
     el.classList.add('fade-in');
     observer.observe(el);
 });
@@ -47,6 +101,41 @@ document.querySelectorAll('.pillar').forEach((pillar, index) => {
         content.style.transitionDelay = `${index * 0.05}s`;
     }
 });
+
+// Switch between language and multimodal leaderboard panels.
+const leaderboardTabs = [...document.querySelectorAll('.leaderboard-tab')];
+const leaderboardPanels = [...document.querySelectorAll('.leaderboard-panel')];
+
+function activateLeaderboard(tab) {
+    const target = tab.dataset.leaderboard;
+    leaderboardTabs.forEach(item => {
+        const active = item === tab;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', String(active));
+        item.tabIndex = active ? 0 : -1;
+    });
+    leaderboardPanels.forEach(panel => {
+        const active = panel.id === `${target}-leaderboard`;
+        panel.classList.toggle('is-active', active);
+        panel.hidden = !active;
+    });
+}
+
+leaderboardTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateLeaderboard(tab));
+    tab.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const next = leaderboardTabs[(index + direction + leaderboardTabs.length) % leaderboardTabs.length];
+        activateLeaderboard(next);
+        next.focus();
+    });
+});
+
+if (leaderboardTabs.length) {
+    activateLeaderboard(leaderboardTabs.find(tab => tab.classList.contains('is-active')) || leaderboardTabs[0]);
+}
 
 // Header background on scroll
 const header = document.querySelector('.header');
@@ -64,12 +153,29 @@ window.addEventListener('scroll', () => {
     lastScroll = currentScroll;
 }, { passive: true });
 
+// Back to top
+const backToTopButton = document.querySelector('.back-to-top');
+
+if (backToTopButton) {
+    const updateBackToTop = () => {
+        backToTopButton.classList.toggle('visible', window.scrollY > 400);
+    };
+
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    backToTopButton.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    updateBackToTop();
+}
+
 // Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     if (anchor.id === 'open-roles-btn') return;
     anchor.addEventListener('click', (e) => {
         e.preventDefault();
-        const target = document.querySelector(anchor.getAttribute('href'));
+        const selector = anchor.getAttribute('href');
+        if (!selector || selector === '#') return;
+        const target = document.querySelector(selector);
         if (target) {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -170,51 +276,12 @@ document.addEventListener('mouseleave', () => {
 
 drawHighlight();
 
-// Home logo multi-line burst effect
-const homeLogo = document.querySelector('.home-logo-text');
+// Let the ambient highlight follow the pointer without requiring interaction.
+const homeLogo = document.querySelector('.home-logo');
 if (homeLogo) {
-    let burstInterval = null;
-
-    function createBurst() {
-        const lineCount = 6;
-        for (let i = 0; i < lineCount; i++) {
-            const left = document.createElement('span');
-            const right = document.createElement('span');
-            left.className = 'burst-line burst-line--left';
-            right.className = 'burst-line burst-line--right';
-
-            const thickness = Math.random() * 3 + 1;
-            const offsetY = (Math.random() - 0.5) * 30;
-            const delay = Math.random() * 0.05;
-            const duration = 0.5 + Math.random() * 0.4;
-
-            const style = `
-                height: ${thickness}px;
-                top: calc(50% + ${offsetY}px);
-                animation-delay: ${delay}s;
-                animation-duration: ${duration}s;
-            `;
-            left.style.cssText = style;
-            right.style.cssText = style;
-
-            homeLogo.appendChild(left);
-            homeLogo.appendChild(right);
-
-            // Remove after animation ends
-            setTimeout(() => {
-                left.remove();
-                right.remove();
-            }, (delay + duration) * 1000 + 100);
-        }
-    }
-
-    homeLogo.addEventListener('mouseenter', () => {
-        createBurst();
-        burstInterval = setInterval(createBurst, 300);
-    });
-
-    homeLogo.addEventListener('mouseleave', () => {
-        clearInterval(burstInterval);
-        burstInterval = null;
+    homeLogo.addEventListener('pointermove', event => {
+        const bounds = homeLogo.getBoundingClientRect();
+        const scanPosition = ((event.clientX - bounds.left) / bounds.width) * 100;
+        homeLogo.style.setProperty('--scan-x', `${scanPosition}%`);
     });
 }

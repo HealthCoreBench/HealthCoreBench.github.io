@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benchmarks — HealthCoreBench</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="apple-touch-icon" href="/assets/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=20260723m">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="/" class="nav-logo"><img src="/assets/logo.png" alt="">HealthCoreBench</a>
+            <div class="nav-links">
+                <a href="/benchmarks/" aria-current="page">Benchmarks</a>
+                <a href="/leaderboard/">Leaderboard</a>
+                <a href="/blogs/">Blogs</a>
+                <a href="/docs/">Docs</a>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+                    <img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true">
+                    <img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true">
+                </button>
+            </div>
+            <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+        </nav>
+    </header>
+    <div class="mobile-menu">
+        <a href="/benchmarks/" aria-current="page">Benchmarks</a>
+        <a href="/leaderboard/">Leaderboard</a>
+        <a href="/blogs/">Blogs</a>
+        <a href="/docs/">Docs</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <img class="theme-icon theme-icon--moon" src="https://api.iconify.design/lucide/moon.svg?color=%236b6b6b" alt="" aria-hidden="true">
+            <img class="theme-icon theme-icon--sun" src="https://api.iconify.design/lucide/sun.svg?color=%236b6b6b" alt="" aria-hidden="true">
+        </button>
+    </div>
+
+    <main class="catalog-page">
+        <section class="catalog-hero">
+            <div class="container">
+                <p class="catalog-eyebrow">Source collection</p>
+                <h1>Medical Benchmarks</h1>
+                <p>Explore the language and multimodal evaluations considered in HealthCoreBench.</p>
+            </div>
+        </section>
+
+        <section class="catalog-section">
+            <div class="container catalog-layout">
+                <aside class="catalog-sidebar" aria-label="Benchmark filters">
+                    <button class="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">
+                        Filters <span aria-hidden="true">+</span>
+                    </button>
+                    <div class="filter-panel" id="filter-panel">
+                        <div class="filter-group">
+                            <span class="filter-heading">Modality</span>
+                            <div class="modality-switch" role="group" aria-label="Benchmark modality">
+                                <button class="modality-option is-active" type="button" data-modality="text">Text <span>71</span></button>
+                                <button class="modality-option" type="button" data-modality="multimodal">Multimodal <span>36</span></button>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-heading" for="benchmark-search">Search</label>
+                            <div class="catalog-search-wrap">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+                                <input id="benchmark-search" type="search" placeholder="Search benchmarks" autocomplete="off">
+                            </div>
+                        </div>
+                        <fieldset class="filter-group">
+                            <legend class="filter-heading">Task format</legend>
+                            <label class="filter-check"><input type="checkbox" value="single-choice" data-filter="task"><span>Single-choice</span></label>
+                            <label class="filter-check"><input type="checkbox" value="multiple-choice" data-filter="task"><span>Multiple-choice</span></label>
+                            <label class="filter-check"><input type="checkbox" value="open" data-filter="task"><span>Open-ended</span></label>
+                            <label class="filter-check"><input type="checkbox" value="classification" data-filter="task"><span>Classification</span></label>
+                            <label class="filter-check"><input type="checkbox" value="generation" data-filter="task"><span>Generation / report</span></label>
+                            <label class="filter-check"><input type="checkbox" value="localization" data-filter="task"><span>Localization</span></label>
+                            <label class="filter-check"><input type="checkbox" value="agent" data-filter="task"><span>Interactive / agent</span></label>
+                        </fieldset>
+                        <button class="filter-clear" type="button">Clear all</button>
+                    </div>
+                </aside>
+
+                <div class="catalog-results">
+                    <div class="catalog-toolbar">
+                        <div><strong id="result-count">71</strong><span> text benchmarks</span></div>
+                        <label>Sort
+                            <select id="benchmark-sort">
+                                <option value="index">Collection order</option>
+                                <option value="name">Name A–Z</option>
+                                <option value="samples-desc">Samples: high to low</option>
+                                <option value="year-desc">Newest first</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="catalog-grid" id="benchmark-grid" aria-live="polite"></div>
+                    <div class="catalog-empty" id="catalog-empty" hidden>
+                        <strong>No benchmarks found</strong>
+                        <p>Try removing a filter or using a broader search.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+        <img src="https://api.iconify.design/lucide/arrow-up.svg?color=%236b6b6b" alt="" aria-hidden="true">
+    </button>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span class="footer-copy"><img class="footer-logo" src="/assets/logo.png" alt="">&copy; 2026 HealthCoreBench</span>
+            <div class="footer-socials" aria-label="Social links">
+                <span class="wechat-popover">
+                    <button type="button" aria-label="Show WeChat QR code" aria-describedby="wechat-qr-benchmarks"><img class="social-icon" src="/assets/wechat.png" alt=""></button>
+                    <span class="wechat-qr" id="wechat-qr-benchmarks" role="tooltip"><img src="/assets/wechat-qr-placeholder.svg" alt="Placeholder WeChat QR code"><span>Scan on WeChat</span></span>
+                </span>
+                <a href="https://github.com/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Evaluation Toolkit on GitHub" title="Evaluation Toolkit"><img class="social-icon" src="https://cdn.simpleicons.org/github" alt="" loading="lazy"></a>
+                <a href="https://huggingface.co/FreedomIntelligence/HealthCoreBench" target="_blank" rel="noopener noreferrer" aria-label="Dataset on Hugging Face" title="Dataset"><img class="social-icon" src="https://huggingface.co/front/assets/huggingface_logo-noborder.svg" alt="" loading="lazy"></a>
+                <a href="https://x.com/RongshengWang" target="_blank" rel="noopener noreferrer" aria-label="Rongsheng Wang on X" title="Rongsheng Wang on X"><img class="social-icon" src="https://cdn.simpleicons.org/x" alt="" loading="lazy"></a>
+            </div>
+        </div>
+    </footer>
+    <script src="../main.js?v=20260723m"></script>
+    <script src="benchmarks.js?v=20260723m"></script>
+</body>
+</html>
